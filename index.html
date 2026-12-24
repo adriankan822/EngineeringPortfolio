@@ -3,32 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title> Adrian Kan — Portfolio</title>
+  <title>Adrian Kan — Portfolio</title>
 
-  <!-- Clean, readable Google Fonts (optional: falls back cleanly to system fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS (Change colors or spacing here to adjust the theme)
+       1. DESIGN TOKENS
        ========================================================================= */
     :root {
-      /* Light neutral base + contrasting deep blue accent */
       --bg: #F8F9FA;
-      --bg-alt: #FFFFFF;          /* Used to subtly separate Art & Photography */
+      --bg-alt: #FFFFFF;
       --surface: #FFFFFF;
       --text: #1A202C;
       --muted: #52606D;
       --border: #E2E8F0;
-      --accent: #0F4C81;          /* Primary deep blue */
+      --accent: #0F4C81;
       --accent-hover: #0A355C;
       --accent-soft: #EBF3F9;
       --tag-bg: #F1F5F9;
       --tag-text: #334155;
 
-      /* Layout & shape */
       --max-width: 1080px;
       --radius: 10px;
       --shadow-sm: 0 2px 8px rgba(15, 76, 129, 0.05);
@@ -36,17 +33,8 @@
       --transition: 0.2s ease;
     }
 
-    /* Reset & base typography */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 76px;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -64,456 +52,182 @@
       color: var(--text);
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-    a:hover, a:focus-visible {
-      text-decoration: underline;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
 
     .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
     /* =========================================================================
        2. STICKY HEADER & MOBILE NAVIGATION
        ========================================================================= */
     .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      position: sticky; top: 0; z-index: 50;
       background-color: rgba(248, 249, 250, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
 
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 
     .brand {
-      font-family: 'Oswald', sans-serif;
-      font-size: 1.35rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-decoration: none;
+      font-family: 'Oswald', sans-serif; font-size: 1.35rem; font-weight: 500;
+      letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent);
     }
+    .brand:hover { text-decoration: none; color: var(--accent-hover); }
 
-    .brand:hover {
-      text-decoration: none;
-      color: var(--accent-hover);
-    }
+    .nav-list { display: flex; list-style: none; gap: 24px; align-items: center; }
+    .nav-list a { font-size: 0.92rem; font-weight: 500; color: var(--muted); transition: color var(--transition); }
+    .nav-list a:hover { color: var(--accent); text-decoration: none; }
 
-    .nav-list {
-      display: flex;
-      list-style: none;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .nav-list a {
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color var(--transition);
-    }
-
-    .nav-list a:hover {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    /* Mobile toggle button */
     .menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      cursor: pointer;
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 500;
+      display: none; background: transparent; border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 10px; cursor: pointer; color: var(--text);
+      font-size: 0.9rem; font-weight: 500;
     }
-
-    .menu-toggle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .menu-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
     /* =========================================================================
        3. HERO / INTRODUCTION
        ========================================================================= */
-    .hero {
-      padding: 96px 0 84px;
-      border-bottom: 1px solid var(--border);
-      background-color: var(--bg-alt);
-    }
-
+    .hero { padding: 96px 0 84px; border-bottom: 1px solid var(--border); background-color: var(--bg-alt); }
     .hero-eyebrow {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 12px;
+      font-size: 0.85rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px;
     }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 3.6rem);
-      margin-bottom: 18px;
-    }
-
-    .hero-bio {
-      max-width: 65ch;
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin-bottom: 34px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 3.6rem); margin-bottom: 18px; }
+    .hero-bio { max-width: 65ch; font-size: 1.1rem; color: var(--muted); margin-bottom: 34px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 6px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text);
-      transition: all var(--transition);
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px;
+      border-radius: 6px; font-size: 0.92rem; font-weight: 500;
+      border: 1px solid var(--border); background-color: var(--surface);
+      color: var(--text); transition: all var(--transition); cursor: pointer;
     }
-
-    .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #FFFFFF;
-    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .btn-primary { background-color: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
 
     /* =========================================================================
-       4. PROJECT SECTIONS (Cohesive yet visually distinct)
+       4. PROJECT SECTIONS
        ========================================================================= */
-    .section {
-      padding: 88px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .section { padding: 88px 0; border-bottom: 1px solid var(--border); }
+    .section--engineering { background-color: var(--bg); }
+    .section--art { background-color: var(--bg-alt); }
+    .section--photography { background-color: var(--bg); }
 
-    .section--engineering {
-      background-color: var(--bg);
-    }
-
-    .section--art {
-      background-color: var(--bg-alt);
-    }
-
-    .section-header {
-      margin-bottom: 44px;
-      max-width: 65ch;
-    }
-
+    .section-header { margin-bottom: 44px; max-width: 65ch; }
     .section-kicker {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      margin-bottom: 8px;
+      font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px;
     }
+    .section-header h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: 12px; }
+    .section-header p { color: var(--muted); font-size: 1rem; }
 
-    .section-header h2 {
-      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
-      margin-bottom: 12px;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    /* Engineering grid: structured cards */
-    .engineering-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 28px;
-    }
-
-    /* Art & Photography grid: slightly wider, gallery-forward frames */
-    .art-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 32px;
-    }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 30px; }
 
     .card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background-color: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
       box-shadow: var(--shadow-sm);
       transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
     }
-
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: #CBD5E1;
-    }
-
-    .card--engineering {
-      border-top: 3px solid var(--accent);
-    }
-
-    .card--art {
-      background-color: var(--bg);
-      border-radius: 6px;
-    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #CBD5E1; }
+    .card--engineering { border-top: 3px solid var(--accent); }
+    .card--art { background-color: var(--bg); border-radius: 6px; }
+    .card--photography { border-radius: 6px; }
 
     .card-media {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      display: block;
-      background-color: var(--accent-soft);
-      border-bottom: 1px solid var(--border);
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+      background-color: var(--accent-soft); border-bottom: 1px solid var(--border);
     }
-
-    .card--art .card-media {
-      aspect-ratio: 4 / 3;
-    }
+    .card--art .card-media { aspect-ratio: 4 / 3; }
+    .card--photography .card-media { aspect-ratio: 3 / 2; }
 
     .card-media-placeholder {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background-color: var(--accent-soft);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      padding: 16px;
-      text-align: center;
+      width: 100%; aspect-ratio: 16 / 10; background-color: var(--accent-soft);
+      border-bottom: 1px solid var(--border); display: flex; align-items: center;
+      justify-content: center; font-size: 0.85rem; color: var(--muted); padding: 16px; text-align: center;
     }
+    .card--art .card-media-placeholder { aspect-ratio: 4 / 3; background-color: #F1F5F9; }
+    .card--photography .card-media-placeholder { aspect-ratio: 3 / 2; background-color: #EDF2F7; }
 
-    .card--art .card-media-placeholder {
-      aspect-ratio: 4 / 3;
-      background-color: #F1F5F9;
-    }
+    .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.45rem; margin-bottom: 10px; }
+    .card-description { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
+    .card-role { font-size: 0.88rem; color: var(--text); margin-bottom: 16px; }
+    .card-role strong { font-weight: 600; color: var(--accent); }
 
-    .card-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-title {
-      font-size: 1.45rem;
-      margin-bottom: 10px;
-    }
-
-    .card-description {
-      font-size: 0.95rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .card-role {
-      font-size: 0.88rem;
-      color: var(--text);
-      margin-bottom: 16px;
-    }
-
-    .card-role strong {
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      list-style: none;
-      margin-bottom: 20px;
-    }
-
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-bottom: 20px; }
     .tag {
-      font-size: 0.78rem;
-      font-weight: 500;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background-color: var(--tag-bg);
-      color: var(--tag-text);
+      font-size: 0.78rem; font-weight: 500; padding: 4px 10px;
+      border-radius: 4px; background-color: var(--tag-bg); color: var(--tag-text);
     }
 
     .card-links {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 10px;
     }
-
     .ext-link {
-      font-size: 0.85rem;
-      font-weight: 500;
-      padding: 7px 12px;
-      border-radius: 5px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
+      font-size: 0.85rem; font-weight: 500; padding: 7px 12px; border-radius: 5px;
+      background-color: var(--accent-soft); color: var(--accent);
       transition: background-color var(--transition), color var(--transition);
     }
-
-    .ext-link:hover {
-      background-color: var(--accent);
-      color: #FFFFFF;
-      text-decoration: none;
-    }
+    .ext-link:hover { background-color: var(--accent); color: #FFFFFF; text-decoration: none; }
 
     /* =========================================================================
        5. CONTACT & FOOTER
        ========================================================================= */
-    .contact-section {
-      padding: 80px 0;
-      background-color: var(--bg);
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 24px;
-    }
-
+    .contact-section { padding: 80px 0; background-color: var(--bg-alt); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
     .site-footer {
-      padding: 32px 0;
-      border-top: 1px solid var(--border);
-      background-color: var(--bg-alt);
-      text-align: center;
-      font-size: 0.86rem;
-      color: var(--muted);
+      padding: 32px 0; border-top: 1px solid var(--border);
+      background-color: var(--bg); text-align: center; font-size: 0.86rem; color: var(--muted);
     }
 
     /* =========================================================================
        6. RESPONSIVE BREAKPOINTS
        ========================================================================= */
     @media (max-width: 720px) {
-      .hero {
-        padding: 64px 0 56px;
-      }
-
-      .section {
-        padding: 64px 0;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-      }
-
+      .hero { padding: 64px 0 56px; }
+      .section { padding: 64px 0; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 6px; }
       .nav-menu {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        background-color: var(--bg-alt);
-        border-bottom: 1px solid var(--border);
-        padding: 16px 24px 20px;
-        box-shadow: var(--shadow-md);
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        background-color: var(--bg-alt); border-bottom: 1px solid var(--border);
+        padding: 16px 24px 20px; box-shadow: var(--shadow-md);
       }
-
-      .nav-menu.is-open {
-        display: block;
-      }
-
-      .nav-list {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      .engineering-grid,
-      .art-grid {
-        grid-template-columns: 1fr;
-      }
+      .nav-menu.is-open { display: block; }
+      .nav-list { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .cards-grid, .photo-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Skip link for keyboard accessibility -->
   <a href="#main-content" class="sr-only">Skip to main content</a>
 
   <!-- Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" id="site-brand">[Your Name]</a>
+      <a href="#top" class="brand" id="site-brand">Adrian Kan</a>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menu-toggle"
-        aria-expanded="false"
-        aria-controls="primary-nav"
-      >
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav">
         Menu
       </button>
 
       <nav id="primary-nav" class="nav-menu" aria-label="Primary navigation">
         <ul class="nav-list">
           <li><a href="#engineering">Engineering</a></li>
-          <li><a href="#art">Art &amp; Photography</a></li>
+          <li><a href="#art">Visual Art</a></li>
+          <li><a href="#photography">Photography</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -524,12 +238,15 @@
     <!-- Hero / Introduction -->
     <section id="top" class="hero">
       <div class="container">
-        <p class="hero-eyebrow" id="hero-subtitle">[Your Subtitle — e.g., Engineering &amp; Visual Arts Portfolio]</p>
-        <h1 id="hero-name">[Adrian Kan]</h1>
-        <p class="hero-bio" id="hero-bio">[High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.]</p>
+        <p class="hero-eyebrow" id="hero-subtitle">Engineering, Visual Art &amp; Photography Portfolio</p>
+        <h1 id="hero-name">Adrian Kan</h1>
+        <p class="hero-bio" id="hero-bio">
+          High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.
+        </p>
         <div class="hero-actions">
           <a href="#engineering" class="btn btn-primary">Engineering Projects</a>
-          <a href="#art" class="btn">Art &amp; Photography </a>
+          <a href="#art" class="btn">Visual Art Projects</a>
+          <a href="#photography" class="btn">Photography</a>
           <a href="#contact" class="btn">Contact</a>
         </div>
       </div>
@@ -543,19 +260,31 @@
           <h2 id="engineering-heading">Engineering Projects</h2>
           <p>Technical builds, experiments, CAD work, and research documentation. Links open directly to repositories, papers, and supporting files.</p>
         </div>
-        <div id="engineering-grid" class="engineering-grid"></div>
+        <div id="engineering-grid" class="cards-grid"></div>
       </div>
     </section>
 
-    <!-- Collection 2: Art & Photography Projects -->
+    <!-- Collection 2: Visual Art Projects -->
     <section id="art" class="section section--art" aria-labelledby="art-heading">
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Collection 02</p>
-          <h2 id="art-heading">Art &amp; Photography Projects</h2>
-          <p>Selected studio work, visual compositions, architectural studies, and photography series.</p>
+          <h2 id="art-heading">Visual Art Projects</h2>
+          <p>Studio pieces, architectural proposals, digital compositions, and spatial design explorations.</p>
         </div>
-        <div id="art-grid" class="art-grid"></div>
+        <div id="art-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Collection 3: Photography -->
+    <section id="photography" class="section section--photography" aria-labelledby="photography-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Collection 03</p>
+          <h2 id="photography-heading">Photography</h2>
+          <p>Documentary frames, experimental flow captures, built environments, and series notes.</p>
+        </div>
+        <div id="photography-grid" class="photo-grid"></div>
       </div>
     </section>
 
@@ -565,7 +294,7 @@
         <div class="section-header">
           <p class="section-kicker">Get in Touch</p>
           <h2 id="contact-heading">Contact</h2>
-          <p>For college admissions, internship opportunities, or general inquiries, feel free to reach out using the links below.</p>
+          <p>For inquiries or collaboration opportunities, please feel free to reach out using the links below.</p>
         </div>
         <div id="contact-links" class="contact-links"></div>
       </div>
@@ -574,7 +303,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p id="footer-copy">&copy; 2026 [Your Name].</p>
+      <p id="footer-copy">&copy; 2026 Kan Long Ting Adrian.</p>
     </div>
   </footer>
 
@@ -585,36 +314,31 @@
   <script>
     // 1. PERSONAL PROFILE & CONTACT LINKS
     const PROFILE = {
-      name: "[Your Name]",
-      subtitle: "[Your Subtitle — e.g., Engineering & Visual Arts Portfolio]",
-      bio: "[Add your bio — share a brief, personable introduction about what you study, build, and enjoy creating.]",
+      name: "Adrian Kan",
+      subtitle: "Engineering, Visual Art & Photography Portfolio",
+      bio: "High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.",
       contact: [
-        { label: "Email: [adriankan822@gmail.com]", url: "mailto:adriankan822@gmail.com" },
-        { label: "GitHub: [github.com/your-adriankan822]", url: "https://github.com/adriankan822" },
-        { label: "LinkedIn: [linkedin.com/in/adriankan]", url: "https://www.linkedin.com/in/adrian-kan-87a0b2380" }
+        { label: "Email: adriankan822@gmail.com", url: "mailto:adriankan822@gmail.com" },
+        { label: "GitHub", url: "https://github.com/adriankan822" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/adrian-kan-87a0b2380/" }
       ]
     };
 
     // 2. PROJECTS DATA ARRAY
-    //    To add a project: copy any object below and paste it inside PROJECTS.
-    //    To remove a project: delete its object.
-    //    - category: must be "engineering" or "art"
-    //    - image: leave as "" to show a clean placeholder, or use "./images/file.jpg"
-    //    - links: add as many GitHub, Google Doc, PDF, or website links as needed
+    //    category must be "engineering", "art", or "photography"
     const PROJECTS = [
       // --- Engineering Projects ---
       {
         category: "engineering",
-        title: "[Engineering Project Title 1]",
-        description: "[Short description of the problem, what you built or tested, and the main result.]",
+        title: "Robotic Arm & Directional Indicator",
+        description: "[Short description of the robotic arm build, hardware integration, and testing.]",
         role: "[Your role or contribution]",
-        skills: ["[Tool / Skill 1]", "[Tool / Skill 2]", "[Tool / Skill 3]"],
-        image: "", // Optional: e.g., "./images/engineering-1.jpg"
-        imageAlt: "[Describe the image for screen readers]",
+        skills: ["Arduino", "Hardware Prototyping", "[Add Skill]"],
+        image: "",
+        imageAlt: "Robotic Arm & Directional Indicator",
         links: [
-          { label: "GitHub Repository", url: "https://github.com/YOUR_USERNAME/REPO_NAME" },
-          { label: "Project Report (PDF)", url: "./docs/PROJECT_1_REPORT.pdf" },
-          { label: "Notes (Google Doc)", url: "https://docs.google.com/document/d/YOUR_DOC_ID/view" }
+          { label: "Live Project Page", url: "https://adriankan822.github.io/S2026_BSE_RoboticArm/" },
+          { label: "GitHub Repository", url: "https://github.com/adriankan822/S2026_BSE_RoboticArm" }
         ]
       },
       {
@@ -631,36 +355,62 @@
         ]
       },
 
-      // --- Art & Photography Projects ---
+      // --- Visual Art Projects ---
       {
         category: "art",
-        title: "[Art or Photography Project Title 1]",
+        title: "CSVPA Possible Worlds 2026 — Creative Proposal",
         description: "[Short description of the concept, medium, and visual direction.]",
         role: "[Your role or contribution]",
-        skills: ["[Medium / Tool 1]", "[Medium / Tool 2]"],
-        image: "", // Optional: e.g., "./images/art-1.jpg"
-        imageAlt: "[Describe the artwork or photograph for screen readers]",
+        skills: ["Architecture Visualization", "Visual Arts"],
+        image: "",
+        imageAlt: "CSVPA Possible Worlds 2026 Creative Proposal",
         links: [
-          { label: "Artist Statement (Google Doc)", url: "https://docs.google.com/document/d/YOUR_ART_DOC_ID/view" },
-          { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_1.pdf" }
+          { label: "Proposal Site", url: "https://possibleworldscsvpa2026adriankan.my.canva.site/" },
+          { label: "Artist Statement (Google Doc)", url: "https://docs.google.com/document/d/YOUR_ART_DOC_ID/view" }
         ]
       },
       {
         category: "art",
-        title: "[Art or Photography Project Title 2]",
-        description: "[Short description of the series, subject, or inspiration.]",
+        title: "[Visual Art Project Title 2]",
+        description: "[Short description of the studio piece or composition.]",
         role: "[Your role or contribution]",
         skills: ["[Medium / Tool 1]", "[Medium / Tool 2]"],
         image: "",
-        imageAlt: "[Describe the artwork or photograph for screen readers]",
+        imageAlt: "[Describe the artwork for screen readers]",
         links: [
-          { label: "Process Documentation (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
+          { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
+        ]
+      },
+
+      // --- Photography ---
+      {
+        category: "photography",
+        title: "[Photography Series Title 1]",
+        description: "[Short description of location, lighting, camera setup, or series intent.]",
+        role: "Photographer",
+        skills: ["[Camera / Lens]", "[Editing Tool]"],
+        image: "",
+        imageAlt: "[Describe the photograph for screen readers]",
+        links: [
+          { label: "Contact Sheet (PDF)", url: "./docs/PHOTO_SERIES_1.pdf" }
+        ]
+      },
+      {
+        category: "photography",
+        title: "[Photography Series Title 2]",
+        description: "[Short description of process documentation or architectural shots.]",
+        role: "Photographer",
+        skills: ["[Camera / Lens]", "[Editing Tool]"],
+        image: "",
+        imageAlt: "[Describe the photograph for screen readers]",
+        links: [
+          { label: "Notes (Google Doc)", url: "https://docs.google.com/document/d/YOUR_PHOTO_DOC_ID/view" }
         ]
       }
     ];
 
     /* =========================================================================
-       3. RENDERING & ACCESSIBILITY LOGIC (No need to edit below this line)
+       3. RENDERING & ACCESSIBILITY LOGIC
        ========================================================================= */
     document.title = `${PROFILE.name} — Portfolio`;
     document.getElementById("site-brand").textContent = PROFILE.name;
@@ -669,7 +419,6 @@
     document.getElementById("hero-bio").textContent = PROFILE.bio;
     document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}.`;
 
-    // Render Contact links
     const contactContainer = document.getElementById("contact-links");
     PROFILE.contact.forEach((item) => {
       const a = document.createElement("a");
@@ -683,13 +432,10 @@
       contactContainer.appendChild(a);
     });
 
-    // Helper to build a single project card
     function createProjectCard(project) {
-      const isArt = project.category === "art";
       const card = document.createElement("article");
-      card.className = `card ${isArt ? "card--art" : "card--engineering"}`;
+      card.className = `card card--${project.category}`;
 
-      // Media (optional image or placeholder)
       if (project.image) {
         const img = document.createElement("img");
         img.className = "card-media";
@@ -719,7 +465,7 @@
 
       const role = document.createElement("p");
       role.className = "card-role";
-      role.innerHTML = `<strong>Role:</strong> `;
+      role.innerHTML = "<strong>Role:</strong> ";
       role.appendChild(document.createTextNode(project.role));
       body.appendChild(role);
 
@@ -756,20 +502,17 @@
       return card;
     }
 
-    // Render Engineering and Art & Photography grids from PROJECTS array
-    const engineeringGrid = document.getElementById("engineering-grid");
-    const artGrid = document.getElementById("art-grid");
+    const grids = {
+      engineering: document.getElementById("engineering-grid"),
+      art: document.getElementById("art-grid"),
+      photography: document.getElementById("photography-grid")
+    };
 
     PROJECTS.forEach((project) => {
-      const card = createProjectCard(project);
-      if (project.category === "engineering") {
-        engineeringGrid.appendChild(card);
-      } else if (project.category === "art") {
-        artGrid.appendChild(card);
-      }
+      const targetGrid = grids[project.category];
+      if (targetGrid) targetGrid.appendChild(createProjectCard(project));
     });
 
-    // Mobile navigation toggle
     const menuToggle = document.getElementById("menu-toggle");
     const primaryNav = document.getElementById("primary-nav");
 
@@ -779,7 +522,6 @@
       menuToggle.textContent = isOpen ? "Close" : "Menu";
     });
 
-    // Close mobile menu after tapping a link
     primaryNav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         primaryNav.classList.remove("is-open");

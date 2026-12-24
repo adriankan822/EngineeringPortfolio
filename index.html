@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio — [Your Name]</title>
+  <title>Portfolio — Adrian Kan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
@@ -75,12 +75,12 @@
 
     nav {
       display: flex;
-      gap: 24px;
+      gap: 20px;
       align-items: center;
     }
 
     nav a {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--muted);
       transition: color 0.15s ease;
@@ -329,6 +329,53 @@
       color: var(--muted);
     }
 
+    /* Additional Materials List */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .material-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .material-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .material-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .material-card h3 {
+      font-size: 1.12rem;
+    }
+
+    .material-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .material-card .card-links {
+      border-top: none;
+      padding-top: 4px;
+    }
+
     /* Contact & Footer */
     .contact-grid {
       display: flex;
@@ -408,7 +455,7 @@
     /* Responsive adjustments */
     @media (max-width: 640px) {
       .nav-inner { height: auto; padding: 14px 0; flex-direction: column; gap: 10px; }
-      nav { gap: 16px; flex-wrap: wrap; justify-content: center; }
+      nav { gap: 14px; flex-wrap: wrap; justify-content: center; }
       .hero { padding: 52px 0 44px; }
       section { padding: 52px 0; }
     }
@@ -419,11 +466,12 @@
   <!-- Header Navigation -->
   <header>
     <div class="container nav-inner">
-      <a href="#top" class="site-brand" id="nav-name">[Your Name]</a>
+      <a href="#top" class="site-brand" id="nav-name">Adrian Kan</a>
       <nav aria-label="Primary navigation">
-        <a href="#engineering">Engineering Projects</a>
-        <a href="#art">Art Projects</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#art">Art</a>
         <a href="#photographs">Photographs</a>
+        <a href="#materials">Extra Materials</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -434,14 +482,15 @@
     <section class="hero">
       <div class="container">
         <div class="hero-eyebrow" id="hero-subtitle">Engineering &amp; Visual Arts Portfolio</div>
-        <h1 id="hero-name">[Your Name]</h1>
+        <h1 id="hero-name">Adrian Kan</h1>
         <p class="hero-bio" id="hero-bio">
-          [Add your short, personable bio here—for example, what you study, what kinds of problems you enjoy solving, and how your engineering and art work connect.]
+          High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.
         </p>
         <div class="hero-actions">
           <a href="#engineering" class="btn btn-primary">Explore Engineering Projects</a>
           <a href="#art" class="btn">Explore Art Projects</a>
           <a href="#photographs" class="btn">View Photographs</a>
+          <a href="#materials" class="btn">Additional Docs &amp; Media</a>
         </div>
       </div>
     </section>
@@ -479,6 +528,17 @@
       </div>
     </section>
 
+    <!-- Additional Materials Section (Google Docs, Images, PDFs for other sections) -->
+    <section id="materials">
+      <div class="container">
+        <div class="section-header">
+          <h2>Additional Materials &amp; Docs</h2>
+          <p>Supplementary Google Docs, research notes, PDFs, and process images supporting the projects above.</p>
+        </div>
+        <div class="materials-grid" id="materials-grid"></div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact" style="border-bottom: none;">
       <div class="container">
@@ -493,7 +553,7 @@
 
   <footer>
     <div class="container">
-      <span id="footer-text">&copy; 2026 [Your Name]. All rights reserved.</span>
+      <span id="footer-text">&copy; 2026 Adrian Kan. All rights reserved.</span>
     </div>
   </footer>
 
@@ -512,16 +572,16 @@
   </div>
 
   <!-- =========================================================================
-       EDIT ALL YOUR PERSONAL DETAILS, PROJECTS, AND PHOTOS HERE
+       EDIT ALL YOUR PERSONAL DETAILS, PROJECTS, PHOTOS, AND EXTRA MATERIALS HERE
        ========================================================================= -->
   <script>
     const PROFILE = {
-      name: "[Your Name]",
+      name: "Adrian Kan",
       subtitle: "Engineering & Visual Arts Portfolio",
-      bio: "[Add your bio here: share who you are, your interests across engineering and art, and what you hope to build or study next.]",
+      bio: "High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.",
       contact: [
         { label: "Email: [you@example.com]", url: "mailto:you@example.com" },
-        { label: "GitHub: [github.com/your-username]", url: "https://github.com/YOUR_USERNAME" },
+        { label: "GitHub: github.com/adriankan822", url: "https://github.com/adriankan822" },
         { label: "LinkedIn: [linkedin.com/in/your-profile]", url: "https://linkedin.com/in/YOUR_PROFILE" }
       ]
     };
@@ -532,46 +592,46 @@
      *   - "doc"     : Opens in the preview modal (use the /preview URL for Google Docs)
      *   - "pdf"     : Opens in the preview modal (e.g., "./docs/your-file.pdf")
      *   - "page"    : Opens in the preview modal (e.g., a live GitHub Pages URL)
+     *   - "image"   : Opens in the preview modal (e.g., "./images/extra-diagram.jpg")
      *   - "external": Opens any normal website in a new tab
      *
      * To hide an image for a project, leave image: ""
      */
     const ENGINEERING_PROJECTS = [
       {
-        title: "[Engineering Project Title 1]",
-        description: "[Short 2–3 sentence description of the problem, your approach, and the outcome.]",
-        role: "[Your role or contribution, e.g., Lead designer, prototyping, data analysis]",
-        skills: ["[Tool/Skill 1]", "[Tool/Skill 2]", "[Tool/Skill 3]"],
-        image: "", // Optional: e.g., "./images/project-1.jpg"
+        title: "Robotic Arm & Directional Indicator",
+        description: "BlueStamp Engineering 2026 build featuring an Arduino-controlled robotic arm with a directional indicator.",
+        role: "Builder & Programmer (BlueStamp Engineering 2026)",
+        skills: ["Arduino", "Hardware Prototyping", "Electronics"],
+        image: "", // Optional: e.g., "./images/robotic-arm.jpg"
         links: [
-          { label: "GitHub Repo", type: "github", url: "https://github.com/YOUR_USERNAME/REPO_NAME" },
-          { label: "Project Report (PDF)", type: "pdf", url: "./docs/PROJECT_REPORT.pdf" },
-          { label: "Working Notes (Google Doc)", type: "doc", url: "https://docs.google.com/document/d/YOUR_DOC_ID/preview", externalUrl: "https://docs.google.com/document/d/YOUR_DOC_ID/edit" }
+          { label: "Live Project Page", type: "page", url: "https://adriankan822.github.io/S2026_BSE_RoboticArm/" },
+          { label: "GitHub Repo", type: "github", url: "https://github.com/adriankan822/S2026_BSE_RoboticArm" }
         ]
       },
       {
-        title: "[Engineering Project Title 2]",
-        description: "[Short description of the build, test setup, or simulation.]",
-        role: "[Your role or contribution]",
-        skills: ["[Tool/Skill 1]", "[Tool/Skill 2]"],
+        title: "Aerodynamic Mist Visualizer Study",
+        description: "Experimental optimization of 3D-printed airflow ducts as a predictor of convective cooling performance via aerodynamic visualization.",
+        role: "Personal Research (Ongoing)",
+        skills: ["3D Printing", "Experiment Testing", "Onshape CAD"],
         image: "",
         links: [
-          { label: "GitHub Repo", type: "github", url: "https://github.com/YOUR_USERNAME/REPO_NAME_2" },
-          { label: "Documentation (PDF)", type: "pdf", url: "./docs/PROJECT_2.pdf" }
+          { label: "Research Report (PDF)", type: "pdf", url: "./docs/PROJECT_REPORT.pdf" },
+          { label: "Working Notes (Google Doc)", type: "doc", url: "https://docs.google.com/document/d/YOUR_DOC_ID/preview", externalUrl: "https://docs.google.com/document/d/YOUR_DOC_ID/edit" }
         ]
       }
     ];
 
     const ART_PROJECTS = [
       {
-        title: "[Art Project Title 1]",
-        description: "[Short description of the concept, medium, and visual intent.]",
-        role: "[Your role, e.g., Concept, composition, digital/traditional execution]",
-        skills: ["[Medium/Tool 1]", "[Medium/Tool 2]"],
-        image: "", // Optional: e.g., "./images/art-1.jpg"
+        title: "CSVPA Possible Worlds 2026 — Creative Proposal",
+        description: "Winning architectural creative proposal exploring spatial design and visual storytelling for the Possible Worlds 2026 competition.",
+        role: "Designer & Author (Competition Winner)",
+        skills: ["Architecture Visualization", "Visual Arts"],
+        image: "", // Optional: e.g., "./images/possible-worlds.jpg"
         links: [
-          { label: "Artist Statement (Google Doc)", type: "doc", url: "https://docs.google.com/document/d/YOUR_ART_DOC_ID/preview", externalUrl: "https://docs.google.com/document/d/YOUR_ART_DOC_ID/edit" },
-          { label: "High-Res Sheet (PDF)", type: "pdf", url: "./docs/ART_PORTFOLIO_1.pdf" }
+          { label: "View Proposal Site", type: "external", url: "https://possibleworldscsvpa2026adriankan.my.canva.site/" },
+          { label: "Process Notes (Google Doc)", type: "doc", url: "https://docs.google.com/document/d/YOUR_ART_DOC_ID/preview", externalUrl: "https://docs.google.com/document/d/YOUR_ART_DOC_ID/edit" }
         ]
       },
       {
@@ -590,6 +650,39 @@
       { image: "", caption: "[Photo 1 caption — location, subject, or date]" },
       { image: "", caption: "[Photo 2 caption — location, subject, or date]" },
       { image: "", caption: "[Photo 3 caption — location, subject, or date]" }
+    ];
+
+    /**
+     * EXTRA MATERIALS (Add Google Docs, PDFs, or supplementary images for any section)
+     */
+    const EXTRA_MATERIALS = [
+      {
+        title: "[Extra Google Doc — e.g., Lab Notes or Artist Statement]",
+        section: "Engineering", // e.g., "Engineering", "Art", or "Photographs"
+        description: "[Brief description of what this document covers.]",
+        type: "doc",
+        url: "https://docs.google.com/document/d/YOUR_EXTRA_DOC_ID/preview",
+        externalUrl: "https://docs.google.com/document/d/YOUR_EXTRA_DOC_ID/edit",
+        linkLabel: "Preview Google Doc"
+      },
+      {
+        title: "[Extra Image / Diagram — e.g., CAD Drawing or Sketch]",
+        section: "Art",
+        description: "[Brief description of this supplementary image or blueprint.]",
+        type: "image",
+        url: "./images/EXTRA_IMAGE.jpg",
+        externalUrl: "./images/EXTRA_IMAGE.jpg",
+        linkLabel: "View Image"
+      },
+      {
+        title: "[Extra PDF — e.g., Research Manuscript or Process Sheet]",
+        section: "Engineering",
+        description: "[Brief description of this PDF file.]",
+        type: "pdf",
+        url: "./docs/EXTRA_DOCUMENT.pdf",
+        externalUrl: "./docs/EXTRA_DOCUMENT.pdf",
+        linkLabel: "Preview PDF"
+      }
     ];
 
     /* -------------------------------------------------------------------------
@@ -615,6 +708,28 @@
       contactEl.appendChild(a);
     });
 
+    function createLinkElement(title, link) {
+      const canPreview = ["doc", "pdf", "page", "image"].includes(link.type);
+      if (canPreview) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "doc-link";
+        btn.textContent = link.label;
+        btn.addEventListener("click", () => {
+          openPreview(title + " — " + link.label, link.url, link.externalUrl || link.url);
+        });
+        return btn;
+      } else {
+        const a = document.createElement("a");
+        a.className = "doc-link";
+        a.href = link.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = link.label + " ↗";
+        return a;
+      }
+    }
+
     function renderProjectGrid(containerId, items) {
       const container = document.getElementById(containerId);
       items.forEach(project => {
@@ -633,25 +748,7 @@
         linksContainer.className = "card-links";
 
         (project.links || []).forEach(link => {
-          const canPreview = ["doc", "pdf", "page"].includes(link.type);
-          if (canPreview) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "doc-link";
-            btn.textContent = link.label;
-            btn.addEventListener("click", () => {
-              openPreview(project.title + " — " + link.label, link.url, link.externalUrl || link.url);
-            });
-            linksContainer.appendChild(btn);
-          } else {
-            const a = document.createElement("a");
-            a.className = "doc-link";
-            a.href = link.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.textContent = link.label + " ↗";
-            linksContainer.appendChild(a);
-          }
+          linksContainer.appendChild(createLinkElement(project.title, link));
         });
 
         card.innerHTML = `
@@ -679,6 +776,34 @@
         ? `<img src="${photo.image}" alt="${photo.caption}" loading="lazy" /><figcaption class="photo-caption">${photo.caption}</figcaption>`
         : `<div class="photo-placeholder">Optional photograph placeholder</div><figcaption class="photo-caption">${photo.caption}</figcaption>`;
       photoGrid.appendChild(fig);
+    });
+
+    const materialsGrid = document.getElementById("materials-grid");
+    EXTRA_MATERIALS.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "material-card";
+
+      const linksContainer = document.createElement("div");
+      linksContainer.className = "card-links";
+      linksContainer.appendChild(
+        createLinkElement(item.title, {
+          label: item.linkLabel || "Open Material",
+          type: item.type,
+          url: item.url,
+          externalUrl: item.externalUrl
+        })
+      );
+
+      card.innerHTML = `
+        <div class="material-meta">
+          <span class="material-badge">${item.section}</span>
+          <span>${item.type.toUpperCase()}</span>
+        </div>
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+      `;
+      card.appendChild(linksContainer);
+      materialsGrid.appendChild(card);
     });
 
     // Modal preview controls

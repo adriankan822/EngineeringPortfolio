@@ -1,294 +1,710 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adrian's Engineering Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <title>Portfolio — [Your Name]</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --text: #1F2421;
+      --muted: #5A625D;
+      --border: #E4E1DA;
+      --accent: #2C4A5E;
+      --accent-hover: #1E3545;
+      --tag-bg: #F1EFEA;
+      --radius: 10px;
+      --max-width: 1080px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-    .modal-backdrop { background-color: rgba(15, 23, 42, 0.85); }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .site-brand {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Hero / Intro */
+    .hero {
+      padding: 80px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      margin-bottom: 18px;
+    }
+
+    .hero-bio {
+      max-width: 680px;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+      max-width: 680px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Project Grid & Cards */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(31, 36, 33, 0.06);
+    }
+
+    .card-image {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: var(--tag-bg);
+      display: block;
+    }
+
+    .card-image-placeholder {
+      width: 100%;
+      height: 160px;
+      background: var(--tag-bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.28rem;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .card-role {
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .card-role strong {
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      color: var(--muted);
+    }
+
+    .card-links {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .doc-link {
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .doc-link:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Photographs Gallery */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .photo-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 200px;
+      background: var(--tag-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .photo-caption {
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    footer {
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Preview Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 22, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 960px;
+      height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h3 { font-size: 1.1rem; }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 8px;
+    }
+
+    .modal-close:hover { color: var(--text); }
+
+    .modal-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #FFFFFF;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .nav-inner { height: auto; padding: 14px 0; flex-direction: column; gap: 10px; }
+      nav { gap: 16px; flex-wrap: wrap; justify-content: center; }
+      .hero { padding: 52px 0 44px; }
+      section { padding: 52px 0; }
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+<body>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="#" class="text-xl font-bold tracking-tight text-sky-400">
-        Adrian <span class="text-slate-100">Eng.</span>
-      </a>
-      <nav class="space-x-6 text-sm font-medium text-slate-300">
-        <a href="#projects" class="hover:text-sky-400 transition">Projects</a>
-        <a href="#about" class="hover:text-sky-400 transition">About</a>
-        <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank" class="hover:text-sky-400 transition">
-          <i class="fa-brands fa-github mr-1"></i>GitHub
-        </a>
+  <!-- Header Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="site-brand" id="nav-name">[Your Name]</a>
+      <nav aria-label="Primary navigation">
+        <a href="#engineering">Engineering Projects</a>
+        <a href="#art">Art Projects</a>
+        <a href="#photographs">Photographs</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="max-w-6xl mx-auto px-6 py-20 text-center">
-    <span class="inline-block px-3 py-1 mb-4 text-xs font-semibold uppercase tracking-wider text-sky-400 bg-sky-400/10 rounded-full border border-sky-400/20">
-      Mechanical &amp; Hardware Engineering
-    </span>
-    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6">
-      Building Systems from <span class="text-sky-400">First Principles</span>
-    </h1>
-    <p class="max-w-2xl mx-auto text-slate-400 text-lg mb-8">
-      A collection of my experimental research, robotics builds, fluid dynamics analyses, and electronics projects—complete with live demos, research papers, and documentation.
-    </p>
-    <a href="#projects" class="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold px-6 py-3 rounded-lg transition">
-      Explore Projects <i class="fa-solid fa-arrow-down"></i>
-    </a>
-  </section>
-
-  <!-- Filter & Projects Grid -->
-  <section id="projects" class="max-w-6xl mx-auto px-6 py-12">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
-      <h2 class="text-3xl font-bold">Featured Projects</h2>
-      <div class="flex flex-wrap gap-2" id="filter-buttons">
-        <button data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-sm font-medium bg-sky-500 text-slate-950">All</button>
-        <button data-filter="hardware" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Hardware &amp; Robotics</button>
-        <button data-filter="research" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Research &amp; Papers</button>
-        <button data-filter="web" class="filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700">Code &amp; Simulation</button>
+  <main id="top">
+    <!-- Hero / Introduction -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow" id="hero-subtitle">Engineering &amp; Visual Arts Portfolio</div>
+        <h1 id="hero-name">[Your Name]</h1>
+        <p class="hero-bio" id="hero-bio">
+          [Add your short, personable bio here—for example, what you study, what kinds of problems you enjoy solving, and how your engineering and art work connect.]
+        </p>
+        <div class="hero-actions">
+          <a href="#engineering" class="btn btn-primary">Explore Engineering Projects</a>
+          <a href="#art" class="btn">Explore Art Projects</a>
+          <a href="#photographs" class="btn">View Photographs</a>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Cards are injected automatically from the JavaScript array below -->
-    </div>
-  </section>
+    <!-- Engineering Projects Section -->
+    <section id="engineering">
+      <div class="container">
+        <div class="section-header">
+          <h2>Engineering Projects</h2>
+          <p>Technical builds, experiments, CAD designs, and research documentation. Open links directly or preview PDFs and Google Docs in place.</p>
+        </div>
+        <div class="project-grid" id="engineering-grid"></div>
+      </div>
+    </section>
 
-  <!-- About Section -->
-  <section id="about" class="max-w-6xl mx-auto px-6 py-20 border-t border-slate-800 mt-12">
-    <div class="max-w-3xl">
-      <h2 class="text-3xl font-bold mb-4">About Me</h2>
-      <p class="text-slate-400 leading-relaxed mb-4">
-        I'm a high school junior passionate about mechanical engineering, fluid dynamics, embedded systems, and prototyping. Whether designing 3D-printed wind tunnel airflow ducts, programming Arduino robotic arms, or analyzing electric aviation propulsion, I love turning theoretical equations into testable physical systems.
-      </p>
-    </div>
-  </section>
+    <!-- Art Projects Section -->
+    <section id="art">
+      <div class="container">
+        <div class="section-header">
+          <h2>Art Projects</h2>
+          <p>Selected studio works, architectural studies, and visual explorations.</p>
+        </div>
+        <div class="project-grid" id="art-grid"></div>
+      </div>
+    </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
-    <p>&copy; 2026 Adrian. Hosted on GitHub Pages.</p>
+    <!-- Photographs Section -->
+    <section id="photographs">
+      <div class="container">
+        <div class="section-header">
+          <h2>Photographs</h2>
+          <p>A curated gallery of photography, process snapshots, and visual references.</p>
+        </div>
+        <div class="photo-grid" id="photo-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contact</h2>
+          <p>Interested in collaborating, discussing a project, or reaching out about opportunities? Connect using the links below.</p>
+        </div>
+        <div class="contact-grid" id="contact-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span id="footer-text">&copy; 2026 [Your Name]. All rights reserved.</span>
+    </div>
   </footer>
 
-  <!-- Embedded Viewer Modal (for GitHub Pages, Google Docs, and PDFs) -->
-  <div id="viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="bg-slate-900 border border-slate-700 rounded-xl w-full max-w-5xl h-[88vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Modal Header -->
-      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-950">
-        <div>
-          <h3 id="modal-title" class="font-semibold text-lg text-slate-100">Project Title</h3>
-          <p id="modal-subtitle" class="text-xs text-slate-400">Embedded Preview</p>
-        </div>
-        <div class="flex items-center gap-3">
-          <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer"
-             class="text-xs bg-slate-800 hover:bg-slate-700 text-sky-400 px-3 py-1.5 rounded-md transition inline-flex items-center gap-1.5">
-            Open in New Tab <i class="fa-solid fa-up-right-from-square"></i>
-          </a>
-          <button id="close-modal" class="text-slate-400 hover:text-white text-xl px-2" aria-label="Close">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+  <!-- Document / PDF / GitHub Page Preview Modal -->
+  <div class="modal-overlay" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-title">Document Preview</h3>
+        <div class="modal-actions">
+          <a id="modal-open-new" href="#" target="_blank" rel="noopener noreferrer" class="btn">Open in New Tab</a>
+          <button class="modal-close" id="modal-close-btn" aria-label="Close preview">&times;</button>
         </div>
       </div>
-      <!-- Modal Body (Iframe) -->
-      <div class="flex-1 bg-white relative">
-        <iframe id="modal-iframe" src="" class="w-full h-full border-0" allowfullscreen></iframe>
-      </div>
+      <iframe id="modal-frame" class="modal-frame" src="" title="Embedded document preview"></iframe>
     </div>
   </div>
 
-  <!-- Project Data & Logic -->
+  <!-- =========================================================================
+       EDIT ALL YOUR PERSONAL DETAILS, PROJECTS, AND PHOTOS HERE
+       ========================================================================= -->
   <script>
+    const PROFILE = {
+      name: "[Your Name]",
+      subtitle: "Engineering & Visual Arts Portfolio",
+      bio: "[Add your bio here: share who you are, your interests across engineering and art, and what you hope to build or study next.]",
+      contact: [
+        { label: "Email: [you@example.com]", url: "mailto:you@example.com" },
+        { label: "GitHub: [github.com/your-username]", url: "https://github.com/YOUR_USERNAME" },
+        { label: "LinkedIn: [linkedin.com/in/your-profile]", url: "https://linkedin.com/in/YOUR_PROFILE" }
+      ]
+    };
+
     /**
-     * =========================================================================
-     * ADD OR EDIT YOUR PROJECTS HERE
-     * =========================================================================
-     * Supported embed types:
-     *   - "github-page": Any live GitHub Pages URL (e.g., https://user.github.io/repo/)
-     *   - "google-doc" : A Google Doc embed URL (change /edit to /preview at the end)
-     *   - "pdf"        : A direct link to a PDF in your repo (e.g., "./docs/paper.pdf")
-     *                    or Google Drive PDF preview link
+     * Link types:
+     *   - "github"  : Opens in a new tab (GitHub repository pages cannot be embedded in iframes)
+     *   - "doc"     : Opens in the preview modal (use the /preview URL for Google Docs)
+     *   - "pdf"     : Opens in the preview modal (e.g., "./docs/your-file.pdf")
+     *   - "page"    : Opens in the preview modal (e.g., a live GitHub Pages URL)
+     *   - "external": Opens any normal website in a new tab
+     *
+     * To hide an image for a project, leave image: ""
      */
-    const projects = [
+    const ENGINEERING_PROJECTS = [
       {
-        title: "Convective Cooling & Mist Visualization",
-        category: "research",
-        tags: ["Fluid Dynamics", "3D Printing", "Wind Tunnel"],
-        description: "Evaluating low-cost mist visualization as a predictor of convective cooling performance across 3D-printed airflow duct geometries.",
+        title: "[Engineering Project Title 1]",
+        description: "[Short 2–3 sentence description of the problem, your approach, and the outcome.]",
+        role: "[Your role or contribution, e.g., Lead designer, prototyping, data analysis]",
+        skills: ["[Tool/Skill 1]", "[Tool/Skill 2]", "[Tool/Skill 3]"],
+        image: "", // Optional: e.g., "./images/project-1.jpg"
         links: [
-          {
-            label: "Read Paper (PDF)",
-            type: "pdf",
-            // Replace with your actual PDF path in GitHub or Google Drive preview link
-            url: "./docs/convective-cooling-paper.pdf",
-            embedUrl: "./docs/convective-cooling-paper.pdf"
-          },
-          {
-            label: "GitHub Repo",
-            type: "external",
-            url: "https://github.com/YOUR_GITHUB_USERNAME/wind-tunnel-analysis"
-          }
+          { label: "GitHub Repo", type: "github", url: "https://github.com/YOUR_USERNAME/REPO_NAME" },
+          { label: "Project Report (PDF)", type: "pdf", url: "./docs/PROJECT_REPORT.pdf" },
+          { label: "Working Notes (Google Doc)", type: "doc", url: "https://docs.google.com/document/d/YOUR_DOC_ID/preview", externalUrl: "https://docs.google.com/document/d/YOUR_DOC_ID/edit" }
         ]
       },
       {
-        title: "Arduino Servo Robotic Arm",
-        category: "hardware",
-        tags: ["Arduino", "C++", "Robotics", "CAD"],
-        description: "Enhanced servo-controlled robotic arm featuring move recording, replay functionality, push-button controls, and a segmented directional display.",
+        title: "[Engineering Project Title 2]",
+        description: "[Short description of the build, test setup, or simulation.]",
+        role: "[Your role or contribution]",
+        skills: ["[Tool/Skill 1]", "[Tool/Skill 2]"],
+        image: "",
         links: [
-          {
-            label: "Live GitHub Page",
-            type: "github-page",
-            url: "https://YOUR_GITHUB_USERNAME.github.io/arduino-robotic-arm/",
-            embedUrl: "https://YOUR_GITHUB_USERNAME.github.io/arduino-robotic-arm/"
-          },
-          {
-            label: "GitHub Repo",
-            type: "external",
-            url: "https://github.com/YOUR_GITHUB_USERNAME/arduino-robotic-arm"
-          }
-        ]
-      },
-      {
-        title: "Electric Aviation Market Compatibility",
-        category: "research",
-        tags: ["Aerodynamics", "Literature Review", "APA 7"],
-        description: "Techno-economic and aerodynamic literature review evaluating full-electric aircraft propulsion and commercial viability.",
-        links: [
-          {
-            label: "View Google Doc",
-            type: "google-doc",
-            // Replace DOC_ID with your Google Doc ID and keep /preview at the end for embedding
-            url: "https://docs.google.com/document/d/YOUR_DOC_ID/edit",
-            embedUrl: "https://docs.google.com/document/d/YOUR_DOC_ID/preview"
-          }
-        ]
-      },
-      {
-        title: "4-Push-Button Combination Lock Circuit",
-        category: "hardware",
-        tags: ["Electronics", "Breadboard", "Digital Logic"],
-        description: "Breadboard hardware security circuit utilizing sequential button inputs, capacitor timing, and LED status feedback.",
-        links: [
-          {
-            label: "Documentation (PDF)",
-            type: "pdf",
-            url: "./docs/combination-lock-schematic.pdf",
-            embedUrl: "./docs/combination-lock-schematic.pdf"
-          }
-        ]
-      },
-      {
-        title: "AI Revolution in Architecture",
-        category: "web",
-        tags: ["Machine Learning", "Optimization", "Research"],
-        description: "Research manuscript exploring how supervised and unsupervised learning can reduce material waste and production costs in architecture.",
-        links: [
-          {
-            label: "View Google Doc",
-            type: "google-doc",
-            url: "https://docs.google.com/document/d/YOUR_DOC_ID/edit",
-            embedUrl: "https://docs.google.com/document/d/YOUR_DOC_ID/preview"
-          }
+          { label: "GitHub Repo", type: "github", url: "https://github.com/YOUR_USERNAME/REPO_NAME_2" },
+          { label: "Documentation (PDF)", type: "pdf", url: "./docs/PROJECT_2.pdf" }
         ]
       }
     ];
 
-    const grid = document.getElementById("projects-grid");
-    const modal = document.getElementById("viewer-modal");
-    const modalTitle = document.getElementById("modal-title");
-    const modalSubtitle = document.getElementById("modal-subtitle");
-    const modalIframe = document.getElementById("modal-iframe");
-    const modalExternal = document.getElementById("modal-external-link");
-    const closeModalBtn = document.getElementById("close-modal");
+    const ART_PROJECTS = [
+      {
+        title: "[Art Project Title 1]",
+        description: "[Short description of the concept, medium, and visual intent.]",
+        role: "[Your role, e.g., Concept, composition, digital/traditional execution]",
+        skills: ["[Medium/Tool 1]", "[Medium/Tool 2]"],
+        image: "", // Optional: e.g., "./images/art-1.jpg"
+        links: [
+          { label: "Artist Statement (Google Doc)", type: "doc", url: "https://docs.google.com/document/d/YOUR_ART_DOC_ID/preview", externalUrl: "https://docs.google.com/document/d/YOUR_ART_DOC_ID/edit" },
+          { label: "High-Res Sheet (PDF)", type: "pdf", url: "./docs/ART_PORTFOLIO_1.pdf" }
+        ]
+      },
+      {
+        title: "[Art Project Title 2]",
+        description: "[Short description of the piece or series.]",
+        role: "[Your role or contribution]",
+        skills: ["[Medium/Tool 1]", "[Medium/Tool 2]"],
+        image: "",
+        links: [
+          { label: "Process Notes (PDF)", type: "pdf", url: "./docs/ART_PROCESS_2.pdf" }
+        ]
+      }
+    ];
 
-    function getIcon(type) {
-      if (type === "pdf") return "fa-regular fa-file-pdf";
-      if (type === "google-doc") return "fa-regular fa-file-lines";
-      if (type === "github-page") return "fa-solid fa-globe";
-      return "fa-brands fa-github";
-    }
+    const PHOTOGRAPHS = [
+      { image: "", caption: "[Photo 1 caption — location, subject, or date]" },
+      { image: "", caption: "[Photo 2 caption — location, subject, or date]" },
+      { image: "", caption: "[Photo 3 caption — location, subject, or date]" }
+    ];
 
-    function renderProjects(filter = "all") {
-      grid.innerHTML = "";
-      const filtered = filter === "all" ? projects : projects.filter(p => p.category === filter);
+    /* -------------------------------------------------------------------------
+       RENDERING LOGIC (No need to edit below unless changing layout behavior)
+       ------------------------------------------------------------------------- */
+    document.getElementById("nav-name").textContent = PROFILE.name;
+    document.getElementById("hero-name").textContent = PROFILE.name;
+    document.getElementById("hero-subtitle").textContent = PROFILE.subtitle;
+    document.getElementById("hero-bio").textContent = PROFILE.bio;
+    document.getElementById("footer-text").innerHTML = `&copy; 2026 ${PROFILE.name}. All rights reserved.`;
+    document.title = `Portfolio — ${PROFILE.name}`;
 
-      filtered.forEach(project => {
+    const contactEl = document.getElementById("contact-links");
+    PROFILE.contact.forEach(item => {
+      const a = document.createElement("a");
+      a.className = "btn";
+      a.href = item.url;
+      a.textContent = item.label;
+      if (!item.url.startsWith("mailto:")) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      contactEl.appendChild(a);
+    });
+
+    function renderProjectGrid(containerId, items) {
+      const container = document.getElementById(containerId);
+      items.forEach(project => {
         const card = document.createElement("article");
-        card.className = "bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col justify-between hover:border-sky-500/50 transition";
+        card.className = "card";
 
-        const tagsHtml = project.tags
-          .map(tag => `<span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-sky-300 font-medium">${tag}</span>`)
+        const mediaHtml = project.image
+          ? `<img class="card-image" src="${project.image}" alt="${project.title}" loading="lazy" />`
+          : `<div class="card-image-placeholder">Optional image placeholder</div>`;
+
+        const tagsHtml = (project.skills || [])
+          .map(s => `<span class="tag">${s}</span>`)
           .join("");
 
-        const buttonsHtml = project.links.map(link => {
-          if (link.type === "external") {
-            return `
-              <a href="${link.url}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
-                <i class="${getIcon(link.type)}"></i> ${link.label}
-              </a>`;
+        const linksContainer = document.createElement("div");
+        linksContainer.className = "card-links";
+
+        (project.links || []).forEach(link => {
+          const canPreview = ["doc", "pdf", "page"].includes(link.type);
+          if (canPreview) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "doc-link";
+            btn.textContent = link.label;
+            btn.addEventListener("click", () => {
+              openPreview(project.title + " — " + link.label, link.url, link.externalUrl || link.url);
+            });
+            linksContainer.appendChild(btn);
+          } else {
+            const a = document.createElement("a");
+            a.className = "doc-link";
+            a.href = link.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = link.label + " ↗";
+            linksContainer.appendChild(a);
           }
-          return `
-            <button onclick='openEmbed(${JSON.stringify(project.title)}, ${JSON.stringify(link.label)}, ${JSON.stringify(link.embedUrl)}, ${JSON.stringify(link.url)})'
-                    class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 transition">
-              <i class="${getIcon(link.type)}"></i> ${link.label}
-            </button>`;
-        }).join("");
+        });
 
         card.innerHTML = `
-          <div>
-            <div class="flex flex-wrap gap-2 mb-3">${tagsHtml}</div>
-            <h3 class="text-xl font-bold text-slate-100 mb-2">${project.title}</h3>
-            <p class="text-sm text-slate-400 leading-relaxed mb-6">${project.description}</p>
-          </div>
-          <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800/80">
-            ${buttonsHtml}
+          ${mediaHtml}
+          <div class="card-body">
+            <h3 class="card-title">${project.title}</h3>
+            <p class="card-desc">${project.description}</p>
+            <p class="card-role"><strong>Role:</strong> ${project.role}</p>
+            <div class="tags">${tagsHtml}</div>
           </div>
         `;
-        grid.appendChild(card);
+        card.querySelector(".card-body").appendChild(linksContainer);
+        container.appendChild(card);
       });
     }
 
-    function openEmbed(title, subtitle, embedUrl, externalUrl) {
+    renderProjectGrid("engineering-grid", ENGINEERING_PROJECTS);
+    renderProjectGrid("art-grid", ART_PROJECTS);
+
+    const photoGrid = document.getElementById("photo-grid");
+    PHOTOGRAPHS.forEach(photo => {
+      const fig = document.createElement("figure");
+      fig.className = "photo-item";
+      fig.innerHTML = photo.image
+        ? `<img src="${photo.image}" alt="${photo.caption}" loading="lazy" /><figcaption class="photo-caption">${photo.caption}</figcaption>`
+        : `<div class="photo-placeholder">Optional photograph placeholder</div><figcaption class="photo-caption">${photo.caption}</figcaption>`;
+      photoGrid.appendChild(fig);
+    });
+
+    // Modal preview controls
+    const modal = document.getElementById("preview-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalFrame = document.getElementById("modal-frame");
+    const modalOpenNew = document.getElementById("modal-open-new");
+    const modalCloseBtn = document.getElementById("modal-close-btn");
+
+    function openPreview(title, embedUrl, externalUrl) {
       modalTitle.textContent = title;
-      modalSubtitle.textContent = subtitle + " — Embedded Preview";
-      modalIframe.src = embedUrl;
-      modalExternal.href = externalUrl;
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      modalFrame.src = embedUrl;
+      modalOpenNew.href = externalUrl;
+      modal.classList.add("open");
       document.body.style.overflow = "hidden";
     }
 
-    function closeEmbed() {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      modalIframe.src = "";
+    function closePreview() {
+      modal.classList.remove("open");
+      modalFrame.src = "";
       document.body.style.overflow = "";
     }
 
-    closeModalBtn.addEventListener("click", closeEmbed);
-    modal.addEventListener("click", e => { if (e.target === modal) closeEmbed(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeEmbed(); });
-
-    // Filter button logic
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.className = "filter-btn px-4 py-1.5 rounded-full text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700";
-        });
-        btn.className = "filter-btn active px-4 py-1.5 rounded-full text-sm font-medium bg-sky-500 text-slate-950";
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    // Initial render
-    renderProjects();
+    modalCloseBtn.addEventListener("click", closePreview);
+    modal.addEventListener("click", e => { if (e.target === modal) closePreview(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closePreview(); });
   </script>
 </body>
 </html>

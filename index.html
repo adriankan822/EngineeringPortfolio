@@ -148,7 +148,11 @@
       background-color: var(--accent-soft); border-bottom: 1px solid var(--border);
     }
     .card--art .card-media { aspect-ratio: 4 / 3; }
-    .card--research .card-media { aspect-ratio: 16 / 10; }
+
+    .card-embed {
+      width: 100%; aspect-ratio: 16 / 10; border: 0; display: block;
+      background-color: #FFFFFF; border-bottom: 1px solid var(--border);
+    }
 
     .card-media-placeholder {
       width: 100%; aspect-ratio: 16 / 10; background-color: var(--accent-soft);
@@ -156,7 +160,7 @@
       justify-content: center; font-size: 0.85rem; color: var(--muted); padding: 16px; text-align: center;
     }
     .card--art .card-media-placeholder { aspect-ratio: 4 / 3; background-color: #F1F5F9; }
-    .card--research .card-media-placeholder { aspect-ratio: 16 / 10; background-color: #EDF2F7; }
+    .card--research .card-media-placeholder { background-color: #EDF2F7; }
 
     .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
     .card-title { font-size: 1.45rem; margin-bottom: 10px; }
@@ -164,9 +168,7 @@
     .card-role { font-size: 0.88rem; color: var(--text); margin-bottom: 10px; }
     .card-role strong { font-weight: 600; color: var(--accent); }
 
-    .award-list {
-      display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-bottom: 14px;
-    }
+    .award-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-bottom: 14px; }
     .award-badge {
       font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
       background-color: var(--accent-soft); color: var(--accent); border: 1px solid #BFD7EA;
@@ -221,7 +223,6 @@
 
   <a href="#main-content" class="sr-only">Skip to main content</a>
 
-  <!-- Sticky Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand" id="site-brand">Adrian Kan</a>
@@ -242,11 +243,10 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero / Introduction -->
     <section id="top" class="hero">
       <div class="container">
         <p class="hero-eyebrow" id="hero-subtitle">Engineering, Visual Art &amp; Research Portfolio</p>
-        <h1 id="hero-name">Hi, I'm Adrian Kan!</h1>
+        <h1 id="hero-name">Adrian Kan</h1>
         <p class="hero-bio" id="hero-bio">
           High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.
         </p>
@@ -259,7 +259,6 @@
       </div>
     </section>
 
-    <!-- Collection 1: Engineering Projects -->
     <section id="engineering" class="section section--engineering" aria-labelledby="engineering-heading">
       <div class="container">
         <div class="section-header">
@@ -271,7 +270,6 @@
       </div>
     </section>
 
-    <!-- Collection 2: Visual Art Projects -->
     <section id="art" class="section section--art" aria-labelledby="art-heading">
       <div class="container">
         <div class="section-header">
@@ -283,7 +281,6 @@
       </div>
     </section>
 
-    <!-- Collection 3: Research Projects -->
     <section id="research" class="section section--research" aria-labelledby="research-heading">
       <div class="container">
         <div class="section-header">
@@ -295,7 +292,6 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact" class="contact-section" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-header">
@@ -310,16 +306,14 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p id="footer-copy">&copy; 2026 AK.</p>
+      <p id="footer-copy">&copy; 2026 Adrian Kan.</p>
     </div>
   </footer>
 
   <!-- =========================================================================
        EDITABLE CONTENT SECTION
-       Update your profile, contact links, and projects ONLY in this block.
        ========================================================================= -->
   <script>
-    // 1. PERSONAL PROFILE & CONTACT LINKS
     const PROFILE = {
       name: "Adrian Kan",
       subtitle: "Engineering, Visual Art & Research Portfolio",
@@ -331,7 +325,6 @@
       ]
     };
 
-    // 2. PROJECTS DATA ARRAY
     const PROJECTS = [
       // --- Engineering Projects ---
       {
@@ -411,7 +404,7 @@
         image: "",
         imageAlt: "Electric aviation research paper preview",
         links: [
-          { label: "Manuscript ↗", url: "https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQnmBDl1wEqxcSGvjfDT-C9UzcikUk18yxuQ7Nj6f/pub" }
+          { label: "Manuscript", url: "https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQnmBDl1wEqxcSGvjfDT-C9UzcikUk18yxuQ7Nj6f/pub" }
         ]
       }
     ];
@@ -422,6 +415,7 @@
     document.title = `${PROFILE.name} — Portfolio`;
     document.getElementById("site-brand").textContent = PROFILE.name;
     document.getElementById("hero-subtitle").textContent = PROFILE.subtitle;
+    document.getElementById("hero-name").textContent = PROFILE.name;
     document.getElementById("hero-bio").textContent = PROFILE.bio;
     document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}.`;
 
@@ -442,7 +436,14 @@
       const card = document.createElement("article");
       card.className = `card card--${project.category}`;
 
-      if (project.image) {
+      if (project.embedUrl) {
+        const iframe = document.createElement("iframe");
+        iframe.className = "card-embed";
+        iframe.src = project.embedUrl;
+        iframe.title = project.imageAlt || `${project.title} embedded document`;
+        iframe.loading = "lazy";
+        card.appendChild(iframe);
+      } else if (project.image) {
         const img = document.createElement("img");
         img.className = "card-media";
         img.src = project.image;
@@ -512,8 +513,9 @@
           a.href = link.url;
           a.target = "_blank";
           a.rel = "noopener noreferrer";
-          a.textContent = `${link.label} ↗`;
-          a.setAttribute("aria-label", `${link.label} for ${project.title} (opens in new tab)`);
+          const cleanLabel = link.label.replace(/\s*↗\s*$/, "");
+          a.textContent = `${cleanLabel} ↗`;
+          a.setAttribute("aria-label", `${cleanLabel} for ${project.title} (opens in new tab)`);
           linksWrap.appendChild(a);
         });
         body.appendChild(linksWrap);

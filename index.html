@@ -292,21 +292,55 @@
       </div>
     </section>
 
-    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+<section id="contact" class="contact-section" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Get in Touch</p>
-          <h2 id="contact-heading">Contact</h2>
-          <p>For inquiries or collaboration opportunities, please feel free to reach out using the links below.</p>
+        <div class="contact-frame">
+          <div class="contact-copy">
+            <div class="status-pill" aria-label="Availability status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available for internships + collaborations · Based in Hong Kong & California </span>
+            </div>
+
+            <p class="section-kicker">Get in Touch</p>
+            <h2 id="contact-heading">Let's Build Something</h2>
+            <p class="contact-lead">
+              Open to engineering oppurtunities, internships, research collaborations, and cool hardware builds. Drop me a line — reply within 48 hours.
+            </p>
+
+            <div id="contact-links" class="contact-actions"></div>
+
+            <div class="contact-hook">
+              <img src="./BSEproject.png" alt="Arduino robotic arm prototype thumbnail" />
+              <span>Favorite build log: 6-DOF/arm directional indicator</span>
+              <span class="hook-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="field">
+                <label for="sender-name">Name</label>
+                <input id="sender-name" name="name" type="text" placeholder="Your name" required />
+              </div>
+              <div class="field">
+                <label for="sender-email">Email</label>
+                <input id="sender-email" name="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="field">
+                <label for="sender-message">Message</label>
+                <textarea id="sender-message" name="message" placeholder="Tell me about your lab, team, or project..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Send Message</button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
         </div>
-        <div id="contact-links" class="contact-links"></div>
       </div>
     </section>
-  </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p id="footer-copy">&copy; 2026 Adrian Kan.</p>
+      <p id="footer-copy">&copy; 2027 Kan Long Ting Adrian</p>
     </div>
   </footer>
 
@@ -404,7 +438,7 @@
         image: "",
         imageAlt: "Electric aviation research paper preview",
         links: [
-          { label: "Manuscript", url: "https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQnmBDl1wEqxcSGvjfDT-C9UzcikUk18yxuQ7Nj6f/pub" }
+          { label: "Manuscript", url: "https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQmmBDl1wEqxcSGvjfDT-C9UzcikUkl8yxuQ7Nj6f/pub" }
         ]
       }
     ];

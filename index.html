@@ -7,34 +7,38 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS
+       1. DESIGN TOKENS (MATCHING CONTACT THEME)
        ========================================================================= */
     :root {
-      --bg: #F8F9FA;
+      --bg: #F8FAFC;
       --bg-alt: #FFFFFF;
       --surface: #FFFFFF;
-      --text: #1A202C;
-      --muted: #52606D;
+      --text: #0F172A;
+      --muted: #475569;
+      --subtle: #64748B;
       --border: #E2E8F0;
-      --accent: #0F4C81;
-      --accent-hover: #0A355C;
-      --accent-soft: #EBF3F9;
-      --tag-bg: #F1F5F9;
-      --tag-text: #334155;
+      --accent: #0F172A;
+      --accent-hover: #1E293B;
+      --accent-soft: #F1F5F9;
+      --glow-indigo: rgba(99, 102, 241, 0.13);
+      --glow-sky: rgba(56, 189, 248, 0.08);
+      --dot-color: rgba(15, 23, 42, 0.08);
 
       --max-width: 1080px;
-      --radius: 10px;
-      --shadow-sm: 0 2px 8px rgba(15, 76, 129, 0.05);
-      --shadow-md: 0 10px 28px rgba(15, 76, 129, 0.08);
-      --transition: 0.2s ease;
+      --radius-card: 24px;
+      --radius-btn: 12px;
+      --radius-tag: 8px;
+      --shadow-card: 0 12px 40px -15px rgba(15, 23, 42, 0.06);
+      --shadow-card-hover: 0 20px 48px -18px rgba(15, 23, 42, 0.12);
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -45,16 +49,16 @@
     }
 
     h1, h2, h3 {
-      font-family: 'Oswald', 'Inter', sans-serif;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
       color: var(--text);
     }
 
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--text); text-decoration: none; }
     a:hover, a:focus-visible { text-decoration: underline; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
     .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
 
@@ -63,151 +67,14 @@
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
-    /* =========================================================================
-       2. STICKY HEADER & MOBILE NAVIGATION
-       ========================================================================= */
-    .site-header {
-      position: sticky; top: 0; z-index: 50;
-      background-color: rgba(248, 249, 250, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-
-    .brand {
-      font-family: 'Oswald', sans-serif; font-size: 1.35rem; font-weight: 500;
-      letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent);
-    }
-    .brand:hover { text-decoration: none; color: var(--accent-hover); }
-
-    .nav-list { display: flex; list-style: none; gap: 24px; align-items: center; }
-    .nav-list a { font-size: 0.92rem; font-weight: 500; color: var(--muted); transition: color var(--transition); }
-    .nav-list a:hover { color: var(--accent); text-decoration: none; }
-
-    .menu-toggle {
-      display: none; background: transparent; border: 1px solid var(--border);
-      border-radius: 6px; padding: 8px 10px; cursor: pointer; color: var(--text);
-      font-size: 0.9rem; font-weight: 500;
-    }
-    .menu-toggle:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* =========================================================================
-       3. HERO / INTRODUCTION
-       ========================================================================= */
-    .hero { padding: 96px 0 84px; border-bottom: 1px solid var(--border); background-color: var(--bg-alt); }
-    .hero-eyebrow {
-      font-size: 0.85rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--accent); margin-bottom: 12px;
-    }
-    .hero h1 { font-size: clamp(2.5rem, 5vw, 3.6rem); margin-bottom: 18px; }
-    .hero-bio { max-width: 65ch; font-size: 1.1rem; color: var(--muted); margin-bottom: 34px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px;
-      border-radius: 6px; font-size: 0.92rem; font-weight: 500;
-      border: 1px solid var(--border); background-color: var(--surface);
-      color: var(--text); transition: all var(--transition); cursor: pointer;
-    }
-    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
-    .btn-primary { background-color: var(--accent); border-color: var(--accent); color: #FFFFFF; }
-    .btn-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); color: #FFFFFF; }
-
-    /* =========================================================================
-       4. PROJECT SECTIONS
-       ========================================================================= */
-    .section { padding: 88px 0; border-bottom: 1px solid var(--border); }
-    .section--engineering { background-color: var(--bg); }
-    .section--art { background-color: var(--bg-alt); }
-    .section--research { background-color: var(--bg); }
-
-    .section-header { margin-bottom: 44px; max-width: 65ch; }
-    .section-kicker {
-      font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px;
-    }
-    .section-header h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: 12px; }
-    .section-header p { color: var(--muted); font-size: 1rem; }
-
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; }
-
-    .card {
-      background-color: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
-    }
-    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #CBD5E1; }
-    .card--engineering { border-top: 3px solid var(--accent); }
-    .card--art { background-color: var(--bg); border-radius: 6px; }
-    .card--research { border-top: 3px solid #2B6CB0; }
-
-    .card-media {
-      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
-      background-color: var(--accent-soft); border-bottom: 1px solid var(--border);
-    }
-    .card--art .card-media { aspect-ratio: 4 / 3; }
-
-    .card-embed {
-      width: 100%; aspect-ratio: 16 / 10; border: 0; display: block;
-      background-color: #FFFFFF; border-bottom: 1px solid var(--border);
-    }
-
-    .card-media-placeholder {
-      width: 100%; aspect-ratio: 16 / 10; background-color: var(--accent-soft);
-      border-bottom: 1px solid var(--border); display: flex; align-items: center;
-      justify-content: center; font-size: 0.85rem; color: var(--muted); padding: 16px; text-align: center;
-    }
-    .card--art .card-media-placeholder { aspect-ratio: 4 / 3; background-color: #F1F5F9; }
-    .card--research .card-media-placeholder { background-color: #EDF2F7; }
-
-    .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
-    .card-title { font-size: 1.45rem; margin-bottom: 10px; }
-    .card-description { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
-    .card-role { font-size: 0.88rem; color: var(--text); margin-bottom: 10px; }
-    .card-role strong { font-weight: 600; color: var(--accent); }
-
-    .award-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-bottom: 14px; }
-    .award-badge {
-      font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-      background-color: var(--accent-soft); color: var(--accent); border: 1px solid #BFD7EA;
-    }
-
-    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-bottom: 20px; }
-    .tag {
-      font-size: 0.78rem; font-weight: 500; padding: 4px 10px;
-      border-radius: 4px; background-color: var(--tag-bg); color: var(--tag-text);
-    }
-
-    .card-links {
-      margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; gap: 10px;
-    }
-    .ext-link {
-      font-size: 0.85rem; font-weight: 500; padding: 7px 12px; border-radius: 5px;
-      background-color: var(--accent-soft); color: var(--accent);
-      transition: background-color var(--transition), color var(--transition);
-    }
-    .ext-link:hover { background-color: var(--accent); color: #FFFFFF; text-decoration: none; }
-
-    /* =========================================================================
-       5. INTERACTIVE CONTACT SECTION (CURSOR GLOW + MAGNETIC BUTTONS)
-       ========================================================================= */
-    .contact-section {
-      padding: 88px 0;
-      background-color: var(--bg-alt);
-    }
-
-    .contact-card {
+    /* Shared ambient textures from the Contact theme */
+    .ambient-surface {
       position: relative;
-      width: 100%;
       overflow: hidden;
-      border-radius: 24px;
+      background-color: var(--bg-alt);
       border: 1px solid rgba(226, 232, 240, 0.9);
-      background-color: #FFFFFF;
-      padding: 64px 56px;
-      box-shadow: 0 12px 40px -15px rgba(15, 23, 42, 0.06);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
     }
 
     .subtle-dots {
@@ -215,10 +82,10 @@
       position: absolute;
       inset: 0;
       z-index: 0;
-      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
       background-size: 24px 24px;
-      mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 70%);
-      -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 70%);
+      mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 72%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 72%);
     }
 
     .cursor-glow-layer {
@@ -230,17 +97,63 @@
       transition: opacity 0.45s ease;
       background: radial-gradient(
         480px circle at var(--glow-x, 72%) var(--glow-y, 48%),
-        rgba(99, 102, 241, 0.14),
-        rgba(56, 189, 248, 0.08) 40%,
+        var(--glow-indigo),
+        var(--glow-sky) 42%,
         transparent 72%
       );
     }
 
-    .cursor-glow-layer.is-visible {
-      opacity: 1;
+    .cursor-glow-layer.is-visible { opacity: 1; }
+
+    /* =========================================================================
+       2. STICKY HEADER & MOBILE NAVIGATION
+       ========================================================================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background-color: rgba(248, 250, 252, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .contact-coords {
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+
+    .brand {
+      font-size: 0.95rem; font-weight: 700;
+      letter-spacing: -0.02em; color: var(--text);
+    }
+    .brand:hover { text-decoration: none; color: var(--muted); }
+
+    .nav-list { display: flex; list-style: none; gap: 24px; align-items: center; }
+    .nav-list a {
+      font-size: 0.88rem; font-weight: 500; color: var(--muted);
+      transition: color var(--transition);
+    }
+    .nav-list a:hover { color: var(--text); text-decoration: none; }
+
+    .menu-toggle {
+      display: none; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-btn); padding: 8px 12px; cursor: pointer; color: var(--text);
+      font-size: 0.85rem; font-weight: 500;
+    }
+    .menu-toggle:hover { border-color: #CBD5E1; background-color: var(--accent-soft); }
+
+    /* =========================================================================
+       3. HERO / INTRODUCTION
+       ========================================================================= */
+    .hero { padding: 48px 0 36px; }
+    .hero-card { padding: 64px 56px; }
+    .hero-inner { position: relative; z-index: 1; max-width: 66ch; }
+
+    .eyebrow {
+      font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.18em; color: var(--subtle); margin-bottom: 12px;
+    }
+
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.5rem); margin-bottom: 18px; }
+    .hero-bio { font-size: 1.05rem; color: var(--muted); margin-bottom: 32px; max-width: 60ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    .hero-coords {
       pointer-events: none;
       position: absolute;
       bottom: 24px;
@@ -269,49 +182,12 @@
       50% { opacity: 0.35; }
     }
 
-    .contact-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 520px;
-    }
-
-    .contact-eyebrow {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #64748B;
-    }
-
-    .contact-inner h2 {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: clamp(2.1rem, 4vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: #0F172A;
-      margin-top: 10px;
-    }
-
-    .contact-desc {
-      margin-top: 16px;
-      font-size: 1rem;
-      line-height: 1.65;
-      color: #475569;
-    }
-
-    .contact-actions {
-      margin-top: 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
+    /* Magnetic Buttons (shared across Hero & Contact) */
     .magnetic-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      border-radius: 12px;
+      border-radius: var(--radius-btn);
       padding: 12px 20px;
       font-family: inherit;
       font-size: 0.875rem;
@@ -325,11 +201,7 @@
                   box-shadow 0.2s ease,
                   color 0.2s ease;
     }
-
-    .magnetic-btn:hover {
-      text-decoration: none;
-    }
-
+    .magnetic-btn:hover { text-decoration: none; }
     .magnetic-btn.is-active {
       transition: transform 0.08s linear,
                   background-color 0.2s ease,
@@ -337,48 +209,126 @@
                   box-shadow 0.2s ease,
                   color 0.2s ease;
     }
-
-    .magnetic-btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-    }
+    .magnetic-btn svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.2s ease; }
 
     .magnetic-btn--primary {
-      background-color: #0F172A;
-      border: 1px solid #0F172A;
+      background-color: var(--accent);
+      border: 1px solid var(--accent);
       color: #FFFFFF;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
-
     .magnetic-btn--primary:hover {
-      background-color: #1E293B;
-      border-color: #1E293B;
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
       color: #FFFFFF;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
     }
-
-    .magnetic-btn--primary:hover svg {
-      transform: translateY(-2px);
-    }
+    .magnetic-btn--primary:hover svg { transform: translateY(-2px); }
 
     .magnetic-btn--secondary {
-      background-color: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       color: #1E293B;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-
     .magnetic-btn--secondary:hover {
-      background-color: #F8FAFC;
+      background-color: var(--bg);
       border-color: #CBD5E1;
-      color: #0F172A;
+      color: var(--text);
+    }
+    .magnetic-btn--secondary:hover svg { transform: scale(1.08); }
+
+    /* =========================================================================
+       4. PROJECT SECTIONS
+       ========================================================================= */
+    .section { padding: 36px 0; }
+
+    .section-shell { padding: 48px 40px; }
+    .section-content { position: relative; z-index: 1; }
+
+    .section-header { margin-bottom: 36px; max-width: 64ch; }
+    .section-header h2 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-top: 6px; margin-bottom: 10px; }
+    .section-header p { color: var(--muted); font-size: 0.98rem; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
+
+    .card {
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 18px -10px rgba(15, 23, 42, 0.08);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: #CBD5E1;
     }
 
-    .magnetic-btn--secondary:hover svg {
-      transform: scale(1.08);
+    .card-media {
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
+      background-color: var(--accent-soft); border-bottom: 1px solid var(--border);
     }
+    .card--art .card-media { aspect-ratio: 4 / 3; }
+
+    .card-embed {
+      width: 100%; aspect-ratio: 16 / 10; border: 0; display: block;
+      background-color: #FFFFFF; border-bottom: 1px solid var(--border);
+    }
+
+    .card-media-placeholder {
+      width: 100%; aspect-ratio: 16 / 10; background-color: var(--bg);
+      border-bottom: 1px solid var(--border); display: flex; align-items: center;
+      justify-content: center; font-size: 0.85rem; color: var(--subtle); padding: 16px; text-align: center;
+    }
+    .card--art .card-media-placeholder { aspect-ratio: 4 / 3; }
+
+    .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.35rem; margin-bottom: 10px; }
+    .card-description { font-size: 0.94rem; color: var(--muted); margin-bottom: 14px; }
+    .card-role { font-size: 0.86rem; color: var(--text); margin-bottom: 10px; }
+    .card-role strong { font-weight: 600; color: var(--text); }
+
+    .award-list { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-bottom: 14px; }
+    .award-badge {
+      font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background-color: var(--accent-soft); color: var(--text); border: 1px solid var(--border);
+    }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-bottom: 20px; }
+    .tag {
+      font-size: 0.76rem; font-weight: 500; padding: 4px 10px;
+      border-radius: var(--radius-tag); background-color: var(--bg);
+      color: var(--muted); border: 1px solid var(--border);
+    }
+
+    .card-links {
+      margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .ext-link {
+      font-size: 0.84rem; font-weight: 500; padding: 8px 13px; border-radius: 10px;
+      background-color: var(--surface); color: var(--text); border: 1px solid var(--border);
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .ext-link:hover {
+      background-color: var(--accent); border-color: var(--accent);
+      color: #FFFFFF; text-decoration: none;
+    }
+
+    /* =========================================================================
+       5. CONTACT SECTION
+       ========================================================================= */
+    .contact-section { padding: 36px 0 72px; }
+    .contact-card { padding: 64px 56px; }
+    .contact-inner { position: relative; z-index: 1; max-width: 540px; }
+    .contact-inner h2 { font-size: clamp(2.1rem, 4vw, 3rem); margin-top: 10px; }
+    .contact-desc { margin-top: 16px; font-size: 1rem; color: var(--muted); }
+    .contact-actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 
     .toast {
       pointer-events: none;
@@ -392,7 +342,7 @@
       align-items: center;
       gap: 8px;
       border-radius: 999px;
-      background-color: #0F172A;
+      background-color: var(--accent);
       color: #FFFFFF;
       padding: 8px 16px;
       font-size: 0.78rem;
@@ -400,38 +350,27 @@
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
       transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .toast.is-open {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    .toast svg {
-      width: 14px;
-      height: 14px;
-      color: #34D399;
-      flex-shrink: 0;
-    }
+    .toast.is-open { opacity: 1; transform: translate(-50%, 0); }
+    .toast svg { width: 14px; height: 14px; color: #34D399; flex-shrink: 0; }
 
     /* =========================================================================
        6. FOOTER & RESPONSIVE BREAKPOINTS
        ========================================================================= */
     .site-footer {
       padding: 32px 0; border-top: 1px solid var(--border);
-      background-color: var(--bg); text-align: center; font-size: 0.86rem; color: var(--muted);
+      background-color: var(--bg); text-align: center; font-size: 0.86rem; color: var(--subtle);
     }
 
     @media (max-width: 720px) {
-      .hero { padding: 64px 0 56px; }
-      .section { padding: 64px 0; }
-      .contact-section { padding: 64px 0; }
-      .contact-card { padding: 40px 26px; }
-      .contact-coords { display: none; }
+      .hero { padding: 28px 0 20px; }
+      .hero-card, .contact-card { padding: 40px 26px; }
+      .section-shell { padding: 32px 22px; }
+      .hero-coords { display: none; }
       .menu-toggle { display: inline-flex; align-items: center; gap: 6px; }
       .nav-menu {
         display: none; position: absolute; top: 68px; left: 0; right: 0;
         background-color: var(--bg-alt); border-bottom: 1px solid var(--border);
-        padding: 16px 24px 20px; box-shadow: var(--shadow-md);
+        padding: 16px 24px 20px; box-shadow: var(--shadow-card);
       }
       .nav-menu.is-open { display: block; }
       .nav-list { flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -441,7 +380,7 @@
     @media (prefers-reduced-motion: reduce) {
       .cursor-glow-layer { display: none; }
       .coords-dot { animation: none; }
-      .magnetic-btn { transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease; }
+      .magnetic-btn, .card { transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease; }
     }
   </style>
 </head>
@@ -471,101 +410,120 @@
   <main id="main-content">
     <section id="top" class="hero">
       <div class="container">
-        <p class="hero-eyebrow" id="hero-subtitle">Engineering, Visual Art &amp; Research Portfolio</p>
-        <h1 id="hero-name">Adrian Kan</h1>
-        <p class="hero-bio" id="hero-bio">
-          High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.
-        </p>
-        <div class="hero-actions">
-          <a href="#engineering" class="btn btn-primary">Engineering Projects</a>
-          <a href="#art" class="btn">Visual Art Projects</a>
-          <a href="#research" class="btn">Research Projects</a>
-          <a href="#contact" class="btn">Contact</a>
+        <div class="ambient-surface hero-card glow-surface">
+          <div class="subtle-dots" aria-hidden="true"></div>
+          <div class="cursor-glow-layer is-visible" aria-hidden="true"></div>
+
+          <div class="hero-coords" aria-hidden="true">
+            <span class="coords-dot"></span>
+            <span>22.3193° N, 114.1694° E</span>
+          </div>
+
+          <div class="hero-inner">
+            <p class="eyebrow" id="hero-subtitle">Engineering, Visual Art &amp; Research Portfolio</p>
+            <h1 id="hero-name">Adrian Kan</h1>
+            <p class="hero-bio" id="hero-bio">
+              High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.
+            </p>
+            <div class="hero-actions">
+              <a href="#engineering" class="magnetic-btn magnetic-btn--primary">Engineering Projects</a>
+              <a href="#art" class="magnetic-btn magnetic-btn--secondary">Visual Art Projects</a>
+              <a href="#research" class="magnetic-btn magnetic-btn--secondary">Research Projects</a>
+              <a href="#contact" class="magnetic-btn magnetic-btn--secondary">Contact</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="engineering" class="section section--engineering" aria-labelledby="engineering-heading">
+    <section id="engineering" class="section" aria-labelledby="engineering-heading">
       <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Collection 01</p>
-          <h2 id="engineering-heading">Engineering Projects</h2>
-          <p>Technical builds, experiments, CAD work, and research documentation. Links open directly to repositories, papers, and supporting files.</p>
+        <div class="ambient-surface section-shell glow-surface">
+          <div class="subtle-dots" aria-hidden="true"></div>
+          <div class="cursor-glow-layer is-visible" aria-hidden="true"></div>
+
+          <div class="section-content">
+            <div class="section-header">
+              <p class="eyebrow">Collection 01</p>
+              <h2 id="engineering-heading">Engineering Projects</h2>
+              <p>Technical builds, experiments, CAD work, and research documentation. Links open directly to repositories, papers, and supporting files.</p>
+            </div>
+            <div id="engineering-grid" class="cards-grid"></div>
+          </div>
         </div>
-        <div id="engineering-grid" class="cards-grid"></div>
       </div>
     </section>
 
-    <section id="art" class="section section--art" aria-labelledby="art-heading">
+    <section id="art" class="section" aria-labelledby="art-heading">
       <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Collection 02</p>
-          <h2 id="art-heading">Visual Art Projects</h2>
-          <p>Studio pieces, architectural proposals, digital compositions, and spatial design explorations.</p>
+        <div class="ambient-surface section-shell glow-surface">
+          <div class="subtle-dots" aria-hidden="true"></div>
+          <div class="cursor-glow-layer is-visible" aria-hidden="true"></div>
+
+          <div class="section-content">
+            <div class="section-header">
+              <p class="eyebrow">Collection 02</p>
+              <h2 id="art-heading">Visual Art Projects</h2>
+              <p>Studio pieces, architectural proposals, digital compositions, and spatial design explorations.</p>
+            </div>
+            <div id="art-grid" class="cards-grid"></div>
+          </div>
         </div>
-        <div id="art-grid" class="cards-grid"></div>
       </div>
     </section>
 
-    <section id="research" class="section section--research" aria-labelledby="research-heading">
+    <section id="research" class="section" aria-labelledby="research-heading">
       <div class="container">
-        <div class="section-header">
-          <p class="section-kicker">Collection 03</p>
-          <h2 id="research-heading">Research Projects</h2>
-          <p>Independent studies, experimental papers, literature reviews, and technical reports. Links open directly to documents, preprints, and supporting data.</p>
+        <div class="ambient-surface section-shell glow-surface">
+          <div class="subtle-dots" aria-hidden="true"></div>
+          <div class="cursor-glow-layer is-visible" aria-hidden="true"></div>
+
+          <div class="section-content">
+            <div class="section-header">
+              <p class="eyebrow">Collection 03</p>
+              <h2 id="research-heading">Research Projects</h2>
+              <p>Independent studies, experimental papers, literature reviews, and technical reports. Links open directly to documents, preprints, and supporting data.</p>
+            </div>
+            <div id="research-grid" class="cards-grid"></div>
+          </div>
         </div>
-        <div id="research-grid" class="cards-grid"></div>
       </div>
     </section>
 
     <section id="contact" class="contact-section" aria-labelledby="contact-heading">
       <div class="container">
-        <div id="contact-card" class="contact-card">
+        <div id="contact-card" class="ambient-surface contact-card glow-surface">
           <div class="subtle-dots" aria-hidden="true"></div>
-          <div id="glow-layer" class="cursor-glow-layer is-visible" aria-hidden="true"></div>
+          <div class="cursor-glow-layer is-visible" aria-hidden="true"></div>
 
-          <div class="contact-coords" aria-hidden="true">
+          <div class="hero-coords" aria-hidden="true">
             <span class="coords-dot"></span>
             <span>22.3193° N, 114.1694° E</span>
           </div>
 
           <div class="contact-inner">
-            <p class="contact-eyebrow">Get in Touch</p>
+            <p class="eyebrow">Get in Touch</p>
             <h2 id="contact-heading">Contact</h2>
             <p class="contact-desc">
               Currently open to engineering internships, research collaborations, and cool hardware builds. Drop me a line—I usually reply within 24 hours.
             </p>
 
             <div class="contact-actions">
-              <button
-                id="email-btn"
-                type="button"
-                class="magnetic-btn magnetic-btn--primary"
-              >
+              <button id="email-btn" type="button" class="magnetic-btn magnetic-btn--primary">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
                 <span>Email</span>
               </button>
 
-              <a
-                href="https://github.com/adriankan822"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="magnetic-btn magnetic-btn--secondary"
-              >
+              <a href="https://github.com/adriankan822" target="_blank" rel="noopener noreferrer" class="magnetic-btn magnetic-btn--secondary">
                 <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                 </svg>
                 <span>GitHub</span>
               </a>
 
-              <a
-                href="https://www.linkedin.com/in/adrian-kan-87a0b2380/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="magnetic-btn magnetic-btn--secondary"
-              >
+              <a href="https://www.linkedin.com/in/adrian-kan-87a0b2380/" target="_blank" rel="noopener noreferrer" class="magnetic-btn magnetic-btn--secondary">
                 <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
                 </svg>
@@ -818,53 +776,57 @@
       });
     });
 
-    // Contact Card: Cursor-Reactive Glow, Magnetic Buttons & Copy Email Toast
+    // Cursor-Reactive Glow across Hero, Sections, and Contact
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const contactCard = document.getElementById("contact-card");
-    const glowLayer = document.getElementById("glow-layer");
-    const magneticButtons = contactCard.querySelectorAll(".magnetic-btn");
-    const emailBtn = document.getElementById("email-btn");
-    const toast = document.getElementById("toast");
-    let toastTimer = null;
 
     if (!prefersReducedMotion) {
-      let targetX = 0;
-      let targetY = 0;
-      let currentX = 0;
-      let currentY = 0;
+      const glowSurfaces = document.querySelectorAll(".glow-surface");
+      const states = new Map();
 
-      function animateGlow() {
-        currentX += (targetX - currentX) * 0.12;
-        currentY += (targetY - currentY) * 0.12;
-        glowLayer.style.setProperty("--glow-x", `${currentX}px`);
-        glowLayer.style.setProperty("--glow-y", `${currentY}px`);
-        requestAnimationFrame(animateGlow);
-      }
+      glowSurfaces.forEach((surface) => {
+        const layer = surface.querySelector(".cursor-glow-layer");
+        if (!layer) return;
+        const rect = surface.getBoundingClientRect();
+        const defaultX = rect.width * 0.74;
+        const defaultY = rect.height * 0.48;
+        states.set(surface, {
+          layer,
+          targetX: defaultX,
+          targetY: defaultY,
+          currentX: defaultX,
+          currentY: defaultY
+        });
 
-      function resetGlowToDefault() {
-        const rect = contactCard.getBoundingClientRect();
-        targetX = rect.width * 0.74;
-        targetY = rect.height * 0.48;
-      }
+        surface.addEventListener("mousemove", (e) => {
+          const r = surface.getBoundingClientRect();
+          const st = states.get(surface);
+          st.targetX = e.clientX - r.left;
+          st.targetY = e.clientY - r.top;
+          layer.classList.add("is-visible");
+        });
 
-      window.addEventListener("load", () => {
-        resetGlowToDefault();
-        currentX = targetX;
-        currentY = targetY;
-        requestAnimationFrame(animateGlow);
+        surface.addEventListener("mouseleave", () => {
+          const r = surface.getBoundingClientRect();
+          const st = states.get(surface);
+          st.targetX = r.width * 0.74;
+          st.targetY = r.height * 0.48;
+        });
       });
 
-      contactCard.addEventListener("mousemove", (e) => {
-        const rect = contactCard.getBoundingClientRect();
-        targetX = e.clientX - rect.left;
-        targetY = e.clientY - rect.top;
-        glowLayer.classList.add("is-visible");
-      });
+      function tickGlows() {
+        states.forEach((st) => {
+          st.currentX += (st.targetX - st.currentX) * 0.12;
+          st.currentY += (st.targetY - st.currentY) * 0.12;
+          st.layer.style.setProperty("--glow-x", `${st.currentX}px`);
+          st.layer.style.setProperty("--glow-y", `${st.currentY}px`);
+        });
+        requestAnimationFrame(tickGlows);
+      }
+      requestAnimationFrame(tickGlows);
 
-      contactCard.addEventListener("mouseleave", resetGlowToDefault);
-
-      const MAGNETIC_STRENGTH = 0.28;
-      magneticButtons.forEach((btn) => {
+      // Gentle magnetic pull on Hero & Contact buttons
+      const MAGNETIC_STRENGTH = 0.25;
+      document.querySelectorAll(".magnetic-btn").forEach((btn) => {
         btn.addEventListener("mousemove", (e) => {
           const rect = btn.getBoundingClientRect();
           const deltaX = (e.clientX - (rect.left + rect.width / 2)) * MAGNETIC_STRENGTH;
@@ -879,6 +841,11 @@
         });
       });
     }
+
+    // Copy Email Toast
+    const emailBtn = document.getElementById("email-btn");
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
 
     function showToast() {
       toast.classList.add("is-open");

@@ -208,6 +208,7 @@
         <ul class="nav-list">
           <li><a href="#engineering">Engineering</a></li>
           <li><a href="#art">Visual Art</a></li>
+          <li><a href="#art">Research</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -218,14 +219,15 @@
     <!-- Hero / Introduction -->
     <section id="top" class="hero">
       <div class="container">
-        <p class="hero-eyebrow" id="hero-subtitle">Engineering &amp; Visual Art Portfolio</p>
-        <h1 id="hero-name">Hi, I'm Adrian Kan</h1>
+        <p class="hero-eyebrow" id="hero-subtitle">Engineering &amp; Visual Art Portfolio &amp; Research Projects</p>
+        <h1 id="hero-name">Hi, I'm Adrian Kan!</h1>
         <p class="hero-bio" id="hero-bio">
           High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.
         </p>
         <div class="hero-actions">
           <a href="#engineering" class="btn btn-primary">Engineering Projects</a>
           <a href="#art" class="btn">Visual Art Projects</a>
+          <a href="#art" class="btn">Research Projects</a>
           <a href="#contact" class="btn">Contact</a>
         </div>
       </div>
@@ -248,10 +250,22 @@
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Collection 02</p>
-          <h2 id="art-heading">Visual Art Projects</h2>
+          <h2 id="art-heading">Art Projects</h2>
           <p>Studio pieces, architectural proposals, digital compositions, and spatial design explorations.</p>
         </div>
         <div id="art-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Collection 3: Research Projects -->
+    <section id="research" class="section section--research" aria-labelledby="research-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Collection 03</p>
+          <h2 id="research-heading">Research Projects</h2>
+          <p>Independent studies, experimental papers, literature reviews, and technical reports. Links open directly to documents, preprints, and supporting data.</p>
+        </div>
+        <div id="research-grid" class="cards-grid"></div>
       </div>
     </section>
 
@@ -292,7 +306,6 @@
     };
 
     // 2. PROJECTS DATA ARRAY
-    //    category must be "engineering" or "art"
     const PROJECTS = [
       // --- Engineering Projects ---
       {
@@ -308,29 +321,30 @@
         ]
       },
       {
-        category: "engineering",
-        title: "[Engineering Project Title 2]",
-        description: "[Short description of the design process, prototype, or analysis.]",
-        skills: ["[Tool / Skill 1]", "[Tool / Skill 2]"],
-        image: "",
-        imageAlt: "[Describe the image for screen readers]",
+        category: "art",
+        title: "Past Skyland Center",
+        description: "To challenge the stereotype of Hong Kong as purely fast-paced and dense, the Past Skyland Center is a proposed visitor center situated along the Wong Nai Chung Gap Trail at Jardine’s No. 2 Lookout Fresh Water Service Reservoir. Designed as a secluded space in nature, it highlights the city's slower pace, heritage, and identity. The architecture blends Hong Kong's colonial past—incorporating Victorian-era granite and patterned pillars—with contemporary elements like irregular modern geometry and glass panels to honor history without merely replicating it.",
+        skills: ["Architecture Visualization", "Visual Arts","3D Modelling"],
+        award: ["CSVPA Possible Worlds 2026 — Creative Proposal Winner"]
+        image: "CSVPA.png",
+        imageAlt: "CSVPA Possible Worlds 2026 Creative Proposal",
         links: [
-          { label: "GitHub Repository", url: "https://github.com/YOUR_USERNAME/REPO_NAME_2" },
-          { label: "Technical Brief (PDF)", url: "./docs/PROJECT_2_BRIEF.pdf" }
+          { label: "Design Proposal", url: "https://possibleworldscsvpa2026adriankan.my.canva.site/" },
+          { label: "Designer Submission", url: "https://canva.link/vogw5wiubnv1kt5" }
         ]
       },
 
       // --- Visual Art Projects ---
       {
         category: "art",
-        title: "CSVPA Possible Worlds 2026 — Creative Proposal",
-        description: "To challenge the stereotype of Hong Kong as purely fast-paced and dense, the Past Skyland Center is a proposed visitor center situated along the Wong Nai Chung Gap Trail at Jardine’s No. 2 Lookout Fresh Water Service Reservoir. Designed as a secluded space in nature, it highlights the city's slower pace, heritage, and identity. The architecture blends Hong Kong's colonial past—incorporating Victorian-era granite and patterned pillars—with contemporary elements like irregular modern geometry and glass panels to honor history without merely replicating it.",
-        skills: ["Architecture Visualization", "Visual Arts","3D Modelling"],
-        image: "CSVPA.png",
-        imageAlt: "CSVPA Possible Worlds 2026 Creative Proposal",
+        title: "[Visual Art Project Title 2]",
+        description: "[Short description of the studio piece or composition.]",
+        role: "[Your role or contribution]",
+        skills: ["[Medium / Tool 1]", "[Medium / Tool 2]"],
+        image: "",
+        imageAlt: "[Describe the artwork for screen readers]",
         links: [
-          { label: "Design Proposal", url: "https://possibleworldscsvpa2026adriankan.my.canva.site/" },
-          { label: "Designer Submission", url: "https://canva.link/vogw5wiubnv1kt5" }
+          { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
         ]
       },
       {
@@ -345,7 +359,78 @@
           { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
         ]
       }
+          {
+        category: "art",
+        title: "[Visual Art Project Title 2]",
+        description: "[Short description of the studio piece or composition.]",
+        role: "[Your role or contribution]",
+        skills: ["[Medium / Tool 1]", "[Medium / Tool 2]"],
+        image: "",
+        imageAlt: "[Describe the artwork for screen readers]",
+        links: [
+          { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
+        ]
+      },
+          {
+        category: "art",
+        title: "[Visual Art Project Title 2]",
+        description: "[Short description of the studio piece or composition.]",
+        role: "[Your role or contribution]",
+        skills: ["[Medium / Tool 1]", "[Medium / Tool 2]"],
+        image: "",
+        imageAlt: "[Describe the artwork for screen readers]",
+        links: [
+          { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
+        ]
+      },
+            category: "art",
+        title: "[Visual Art Project Title 2]",
+        description: "[Short description of the studio piece or composition.]",
+        role: "[Your role or contribution]",
+        skills: ["[Medium / Tool 1]", "[Medium / Tool 2]"],
+        image: "",
+        imageAlt: "[Describe the artwork for screen readers]",
+        links: [
+          { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
+        ]
+      },
+          {
+        category: "art",
+        title: "[Visual Art Project Title 2]",
+        description: "[Short description of the studio piece or composition.]",
+        role: "[Your role or contribution]",
+        skills: ["[Medium / Tool 1]", "[Medium / Tool 2]"],
+        image: "",
+        imageAlt: "[Describe the artwork for screen readers]",
+        links: [
+          { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
+        ]
+      },
     ];
+    
+    // --- Research Projects ---
+      {
+        category: "research",
+        title: "Evaluating Low-Cost Mist Visualization for Convective Cooling",
+        description: "[Short summary of wind tunnel setup, 3D-printed ducts, and video analysis.]",
+        role: "Lead Researcher",
+        skills: ["Fluid Visualization", "Experimental Design", "Data Analysis"],
+        image: "",
+        imageAlt: "Mist visualization research setup",
+        links: [
+          { label: "Research Paper (PDF)", url: "./docs/MIST_VISUALIZATION_RESEARCH.pdf" }
+        ]
+      },
+      {
+        category: "research",
+        title: "Electric Aviation Compatibility With the Commercial Market",
+        description: "This paper evaluates the commercial viability of fully electric aircraft. While they offer higher efficiency, simpler maintenance, and zero in-flight emissions, low battery energy density, added weight, limited range, and high replacement costs offset these benefits. Until next-generation batteries emerge, electric aircraft will remain limited to specialized and short-range commuter flights.",
+        skills: ["Aerodynamics", "Market Analysis", "Electric Aviation"],
+        <iframe src="https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQmmBDl1wEqxcSGvjfDT-C9UzcikUkl8yxuQ7Nj6f/pub?embedded=true"></iframe>
+        links: [
+          { label: "Manuscript Doc", url: "https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQmmBDl1wEqxcSGvjfDT-C9UzcikUkl8yxuQ7Nj6f/pub" }
+        ]
+      }
 
     /* =========================================================================
        3. RENDERING & ACCESSIBILITY LOGIC

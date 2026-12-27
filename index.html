@@ -10,7 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
-
+    /* =========================================================================
+       1. DESIGN TOKENS
+       ========================================================================= */
     :root {
       --bg: #F8F9FA;
       --bg-alt: #FFFFFF;
@@ -61,6 +63,9 @@
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
+    /* =========================================================================
+       2. STICKY HEADER & MOBILE NAVIGATION
+       ========================================================================= */
     .site-header {
       position: sticky; top: 0; z-index: 50;
       background-color: rgba(248, 249, 250, 0.94);
@@ -87,6 +92,9 @@
     }
     .menu-toggle:hover { border-color: var(--accent); color: var(--accent); }
 
+    /* =========================================================================
+       3. HERO / INTRODUCTION
+       ========================================================================= */
     .hero { padding: 96px 0 84px; border-bottom: 1px solid var(--border); background-color: var(--bg-alt); }
     .hero-eyebrow {
       font-size: 0.85rem; font-weight: 600; text-transform: uppercase;
@@ -112,6 +120,7 @@
     .section { padding: 88px 0; border-bottom: 1px solid var(--border); }
     .section--engineering { background-color: var(--bg); }
     .section--art { background-color: var(--bg-alt); }
+    .section--research { background-color: var(--bg); }
 
     .section-header { margin-bottom: 44px; max-width: 65ch; }
     .section-kicker {
@@ -132,12 +141,14 @@
     .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #CBD5E1; }
     .card--engineering { border-top: 3px solid var(--accent); }
     .card--art { background-color: var(--bg); border-radius: 6px; }
+    .card--research { border-top: 3px solid #2B6CB0; }
 
     .card-media {
       width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block;
       background-color: var(--accent-soft); border-bottom: 1px solid var(--border);
     }
     .card--art .card-media { aspect-ratio: 4 / 3; }
+    .card--research .card-media { aspect-ratio: 16 / 10; }
 
     .card-media-placeholder {
       width: 100%; aspect-ratio: 16 / 10; background-color: var(--accent-soft);
@@ -145,12 +156,21 @@
       justify-content: center; font-size: 0.85rem; color: var(--muted); padding: 16px; text-align: center;
     }
     .card--art .card-media-placeholder { aspect-ratio: 4 / 3; background-color: #F1F5F9; }
+    .card--research .card-media-placeholder { aspect-ratio: 16 / 10; background-color: #EDF2F7; }
 
     .card-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
     .card-title { font-size: 1.45rem; margin-bottom: 10px; }
     .card-description { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
-    .card-role { font-size: 0.88rem; color: var(--text); margin-bottom: 16px; }
+    .card-role { font-size: 0.88rem; color: var(--text); margin-bottom: 10px; }
     .card-role strong { font-weight: 600; color: var(--accent); }
+
+    .award-list {
+      display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-bottom: 14px;
+    }
+    .award-badge {
+      font-size: 0.78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background-color: var(--accent-soft); color: var(--accent); border: 1px solid #BFD7EA;
+    }
 
     .tag-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-bottom: 20px; }
     .tag {
@@ -169,6 +189,9 @@
     }
     .ext-link:hover { background-color: var(--accent); color: #FFFFFF; text-decoration: none; }
 
+    /* =========================================================================
+       5. CONTACT & FOOTER
+       ========================================================================= */
     .contact-section { padding: 80px 0; background-color: var(--bg-alt); }
     .contact-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
     .site-footer {
@@ -176,6 +199,9 @@
       background-color: var(--bg); text-align: center; font-size: 0.86rem; color: var(--muted);
     }
 
+    /* =========================================================================
+       6. RESPONSIVE BREAKPOINTS
+       ========================================================================= */
     @media (max-width: 720px) {
       .hero { padding: 64px 0 56px; }
       .section { padding: 64px 0; }
@@ -208,7 +234,7 @@
         <ul class="nav-list">
           <li><a href="#engineering">Engineering</a></li>
           <li><a href="#art">Visual Art</a></li>
-          <li><a href="#art">Research</a></li>
+          <li><a href="#research">Research</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -219,7 +245,7 @@
     <!-- Hero / Introduction -->
     <section id="top" class="hero">
       <div class="container">
-        <p class="hero-eyebrow" id="hero-subtitle">Engineering &amp; Visual Art Portfolio &amp; Research Projects</p>
+        <p class="hero-eyebrow" id="hero-subtitle">Engineering, Visual Art &amp; Research Portfolio</p>
         <h1 id="hero-name">Hi, I'm Adrian Kan!</h1>
         <p class="hero-bio" id="hero-bio">
           High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.
@@ -227,7 +253,7 @@
         <div class="hero-actions">
           <a href="#engineering" class="btn btn-primary">Engineering Projects</a>
           <a href="#art" class="btn">Visual Art Projects</a>
-          <a href="#art" class="btn">Research Projects</a>
+          <a href="#research" class="btn">Research Projects</a>
           <a href="#contact" class="btn">Contact</a>
         </div>
       </div>
@@ -250,7 +276,7 @@
       <div class="container">
         <div class="section-header">
           <p class="section-kicker">Collection 02</p>
-          <h2 id="art-heading">Art Projects</h2>
+          <h2 id="art-heading">Visual Art Projects</h2>
           <p>Studio pieces, architectural proposals, digital compositions, and spatial design explorations.</p>
         </div>
         <div id="art-grid" class="cards-grid"></div>
@@ -295,8 +321,8 @@
   <script>
     // 1. PERSONAL PROFILE & CONTACT LINKS
     const PROFILE = {
-      name: "Adrian Kan"
-      subtitle: "Engineering & Visual Art Portfolio",
+      name: "Adrian Kan",
+      subtitle: "Engineering, Visual Art & Research Portfolio",
       bio: "High school researcher, builder, and visual artist exploring how engineering precision and spatial design shape the real world—across robotics, aerodynamics, and studio work.",
       contact: [
         { label: "Email", url: "mailto:adriankan822@gmail.com" },
@@ -306,24 +332,40 @@
     };
 
     // 2. PROJECTS DATA ARRAY
-   const PROJECTS = [
+    const PROJECTS = [
       // --- Engineering Projects ---
       {
         category: "engineering",
         title: "Robotic Arm & Directional Indicator",
-        description: "This Arduino Robotic Arm improves on the original design by adding a segmented digital display as a directional indicator. ...",
+        description: "This Arduino Robotic Arm improves on the original design by adding a segmented digital display as a directional indicator, supporting recorded move playback and clear operator feedback.",
+        role: "Builder & Programmer",
         skills: ["Arduino", "Hardware Prototyping", "Circuiting"],
         image: "./BSEproject.png",
         imageAlt: "Robotic Arm & Directional Indicator",
         links: [
-          { label: "Project Summary Page", url: "https://docs.google.com/presentation/d/e/2PACX-1vQvfeW_c663hCM5n5Xrhi5lciqgewLt9cGm_YbCknblFAVR_RwUtNoqNYBgF1AwObEIRmeLzRWzFTTs/pub?start=false&..." },
-          { label: "GitHub Repository", url: "https://adriankan822.github.io/S2026_BSE_RoboticArm" }
+          { label: "Project Summary Page", url: "https://docs.google.com/presentation/d/e/2PACX-1vQvfeW_c663hCM5n5Xrhi5lciqgewLt9cGm_YbCknblFAVR_RwUtNoqNYBgF1AwObEIRmeLzRWzFTTs/pub?start=false" },
+          { label: "GitHub Repository", url: "https://adriankan822.github.io/S2026_BSE_RoboticArm/" }
         ]
       },
       {
+        category: "engineering",
+        title: "[Engineering Project Title 2]",
+        description: "[Short description of the design process, prototype, or analysis.]",
+        role: "[Your role or contribution]",
+        skills: ["CAD", "Testing"],
+        image: "",
+        imageAlt: "[Describe the image for screen readers]",
+        links: [
+          { label: "Report (PDF)", url: "./docs/project-2.pdf" }
+        ]
+      },
+
+      // --- Visual Art Projects ---
+      {
         category: "art",
         title: "Past Skyland Center",
-        description: "To challenge the stereotype of Hong Kong as purely fast-paced and dense, the Past Skyland Center is a proposed visitor center situated along the Wong Nai Chung Gap Trail ...",
+        description: "To challenge the stereotype of Hong Kong as purely fast-paced and dense, the Past Skyland Center is a proposed visitor center situated along the Wong Nai Chung Gap Trail.",
+        role: "Designer",
         skills: ["Architecture Visualization", "Visual Arts", "3D Modelling"],
         award: ["CSVPA Possible Worlds 2026 - Creative Proposal Winner"],
         image: "./CSVPA.png",
@@ -332,73 +374,25 @@
           { label: "Design Proposal", url: "https://possibleworldscsvpa2026adriankan.my.canva.site/" },
           { label: "Designer Submission", url: "https://canva.link/vogw5wiubnv1kt5" }
         ]
-      }
-    ];
-      // --- Visual Art Projects ---
-const PROJECTS = [
-      {
-        category: "engineering",
-        title: "Robotic Arm & Directional Indicator",
-        description: "...",
-        role: "Builder & Programmer",
-        skills: ["Arduino", "Hardware Prototyping", "Circuiting"],
-        image: "./BSEproject.png",
-        imageAlt: "Robotic Arm & Directional Indicator",
-        links: [
-          { label: "GitHub Repository", url: "https://adriankan822.github.io/S2026_BSE_RoboticArm" }
-        ]
       },
       {
         category: "art",
-        title: "Past Skyland Center",
-        description: "...",
-        role: "Designer",
-        skills: ["Architecture Visualization", "Visual Arts", "3D Modelling"],
-        image: "./CSVPA.png",
-        imageAlt: "CSVPA Possible Worlds 2026 Creative Proposal",
-        links: [
-          { label: "Design Proposal", url: "https://possibleworldscsvpa2026adriankan.my.canva.site/" }
-        ]
-      },
-      {
-        category: "engineering",
-        title: "Project 3 Title",
-        description: "...",
-        role: "Lead",
-        skills: ["CAD", "Testing"],
-        image: "",
-        imageAlt: "Project 3",
-        links: []
-      },
-      {
-        category: "art",
-        title: "Project 4 Title",
-        description: "...",
-        role: "Artist",
+        title: "[Visual Art Project Title 2]",
+        description: "[Short description of the studio piece or composition.]",
+        role: "[Your role or contribution]",
         skills: ["Photography", "Layout"],
         image: "",
-        imageAlt: "Project 4",
-        links: []
-      },
-      {
-        category: "engineering",
-        title: "Project 5 Title",
-        description: "...",
-        role: "Researcher",
-        skills: ["Python", "Data Analysis"],
-        image: "",
-        imageAlt: "Project 5",
+        imageAlt: "[Describe the artwork for screen readers]",
         links: [
-          { label: "Report (PDF)", url: "./docs/project-5.pdf" }
+          { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
         ]
-      }
-    ];
-    
-// --- Research Projects ---
+      },
+
+      // --- Research Projects ---
       {
         category: "research",
         title: "Evaluating Low-Cost Mist Visualization for Convective Cooling",
-        description: "[Short summary of wind tunnel setup, 3D-printed ducts, and video analysis.]",
+        description: "Experimental study evaluating low-cost wind tunnel mist visualization as a predictor of convective cooling performance across 3D-printed airflow duct geometries.",
         role: "Lead Researcher",
         skills: ["Fluid Visualization", "Experimental Design", "Data Analysis"],
         image: "",
@@ -410,13 +404,14 @@ const PROJECTS = [
       {
         category: "research",
         title: "Electric Aviation Compatibility With the Commercial Market",
-        description: "This paper evaluates the commercial viability of fully electric aircraft. While they offer higher efficiency, simpler maintenance, and zero in-flight emissions, low batt...",
+        description: "This paper evaluates the commercial viability of fully electric aircraft—weighing propulsion efficiency, maintenance advantages, and battery energy-density constraints.",
         role: "Author",
         skills: ["Aerodynamics", "Market Analysis", "Electric Aviation"],
+        embedUrl: "https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQnmBDl1wEqxcSGvjfDT-C9UzcikUk18yxuQ7Nj6f/pub?embedded=true",
         image: "",
-        imageAlt: "Electric aviation research summary",
+        imageAlt: "Electric aviation research paper preview",
         links: [
-          { label: "Manuscript Doc", url: "https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQnmBDl1wEqxcSGvjfDT-C9UzcikUk18yxuQ7Nj6f/pub" }
+          { label: "Manuscript ↗", url: "https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQnmBDl1wEqxcSGvjfDT-C9UzcikUk18yxuQ7Nj6f/pub" }
         ]
       }
     ];
@@ -427,7 +422,6 @@ const PROJECTS = [
     document.title = `${PROFILE.name} — Portfolio`;
     document.getElementById("site-brand").textContent = PROFILE.name;
     document.getElementById("hero-subtitle").textContent = PROFILE.subtitle;
-    document.getElementById("hero-name").textContent = PROFILE.name;
     document.getElementById("hero-bio").textContent = PROFILE.bio;
     document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}.`;
 
@@ -475,11 +469,26 @@ const PROJECTS = [
       desc.textContent = project.description;
       body.appendChild(desc);
 
-      const role = document.createElement("p");
-      role.className = "card-role";
-      role.innerHTML = "<strong>Role:</strong> ";
-      role.appendChild(document.createTextNode(project.role));
-      body.appendChild(role);
+      if (project.role) {
+        const role = document.createElement("p");
+        role.className = "card-role";
+        role.innerHTML = "<strong>Role:</strong> ";
+        role.appendChild(document.createTextNode(project.role));
+        body.appendChild(role);
+      }
+
+      if (Array.isArray(project.award) && project.award.length > 0) {
+        const awardUl = document.createElement("ul");
+        awardUl.className = "award-list";
+        awardUl.setAttribute("aria-label", "Awards and recognition");
+        project.award.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "award-badge";
+          li.textContent = item;
+          awardUl.appendChild(li);
+        });
+        body.appendChild(awardUl);
+      }
 
       if (Array.isArray(project.skills) && project.skills.length > 0) {
         const ul = document.createElement("ul");
@@ -516,7 +525,8 @@ const PROJECTS = [
 
     const grids = {
       engineering: document.getElementById("engineering-grid"),
-      art: document.getElementById("art-grid")
+      art: document.getElementById("art-grid"),
+      research: document.getElementById("research-grid")
     };
 
     PROJECTS.forEach((project) => {

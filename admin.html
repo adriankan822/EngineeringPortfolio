@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Projects Admin</title>
+  <style>
+    :root {
+      --bg: #0B101B;
+      --panel: #111827;
+      --card: #131C2E;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.22);
+      --accent: #38BDF8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 28px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    h1, h2 { margin: 0 0 12px; font-size: 1.15rem; }
+    .hint { color: var(--muted); font-size: 0.88rem; margin: 0 0 14px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    button, .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    button.primary { background: var(--accent); color: #061018; border-color: transparent; }
+    .list { display: grid; gap: 8px; max-height: 460px; overflow: auto; }
+    .item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+    }
+    .item-meta { font-size: 0.78rem; color: var(--muted); }
+    .item-actions { display: flex; gap: 6px; }
+    pre {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow: auto;
+      max-height: 360px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .status { font-size: 0.85rem; color: #34D399; min-height: 1.2em; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <h1>projects.json Admin Builder</h1>
+      <p class="hint">Load your existing <code>projects.json</code>, edit or add entries, then download the updated JSON to commit to GitHub.</p>
+      <div class="row">
+        <button id="load-fetch" type="button">Load ./projects.json</button>
+        <label class="btn" style="margin:0;">
+          Import JSON File
+          <input id="file-input" type="file" accept=".json,application/json" hidden />
+        </label>
+        <button id="new-btn" type="button">+ New Project</button>
+        <button id="download-btn" class="primary" type="button">Download projects.json</button>
+      </div>
+      <div id="status" class="status" role="status"></div>
+    </div>
+
+    <div class="grid">
+      <form id="editor-form" class="panel">
+        <h2 id="form-title">Add / Edit Project</h2>
+        <input type="hidden" id="edit-index" value="-1" />
+
+        <label for="category">Category</label>
+        <select id="category" required>
+          <option value="engineering">engineering</option>
+          <option value="art">art</option>
+          <option value="research">research</option>
+        </select>
+
+        <label for="title">Title</label>
+        <input id="title" required placeholder="Robotic Arm & Directional Indicator" />
+
+        <label for="description">Description</label>
+        <textarea id="description" required></textarea>
+
+        <label for="role">Role</label>
+        <input id="role" placeholder="Builder & Programmer" />
+
+        <label for="skills">Skills (comma-separated)</label>
+        <input id="skills" placeholder="Arduino, Hardware Prototyping, Circuiting" />
+
+        <label for="award">Awards (comma-separated, optional)</label>
+        <input id="award" placeholder="CSVPA Possible Worlds 2026 - Creative Proposal Winner" />
+
+        <label for="image">Image path (optional)</label>
+        <input id="image" placeholder="./BSEproject.png" />
+
+        <label for="imageAlt">Image alt text</label>
+        <input id="imageAlt" placeholder="Robotic Arm & Directional Indicator" />
+
+        <label for="embedUrl">Embed URL (optional, for Google Docs/Slides)</label>
+        <input id="embedUrl" placeholder="https://docs.google.com/..." />
+
+        <label for="links">Links — one per line as <code>Label | https://url</code></label>
+        <textarea id="links" placeholder="GitHub Repository | https://adriankan822.github.io/S2026_BSE_RoboticArm/"></textarea>
+
+        <div class="row">
+          <button class="primary" type="submit">Save Project</button>
+          <button id="copy-entry-btn" type="button">Copy This Entry JSON</button>
+        </div>
+      </form>
+
+      <div style="display:grid; gap:20px;">
+        <div class="panel">
+          <h2>Projects (<span id="count">0</span>)</h2>
+          <div id="project-list" class="list"></div>
+        </div>
+
+        <div class="panel">
+          <h2>JSON Preview</h2>
+          <pre id="json-preview">[]</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let projects = [];
+    const $ = (id) => document.getElementById(id);
+
+    const setStatus = (msg) => { $("status").textContent = msg; };
+    const splitCsv = (val) => val.split(",").map((s) => s.trim()).filter(Boolean);
+
+    function parseLinks(text) {
+      return text.split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
+        const [label, ...rest] = line.split("|");
+        return { label: (label || "Link").trim(), url: rest.join("|").trim() };
+      }).filter((l) => l.url);
+    }
+
+    function readForm() {
+      const entry = {
+        category: $("category").value,
+        title: $("title").value.trim(),
+        description: $("description").value.trim(),
+        role: $("role").value.trim(),
+        skills: splitCsv($("skills").value),
+        image: $("image").value.trim(),
+        imageAlt: $("imageAlt").value.trim()
+      };
+      const awards = splitCsv($("award").value);
+      if (awards.length) entry.award = awards;
+      const embedUrl = $("embedUrl").value.trim();
+      if (embedUrl) entry.embedUrl = embedUrl;
+      entry.links = parseLinks($("links").value);
+      return entry;
+    }
+
+    function fillForm(p = {}, idx = -1) {
+      $("edit-index").value = String(idx);
+      $("form-title").textContent = idx >= 0 ? `Editing #${idx + 1}` : "Add New Project";
+      $("category").value = p.category || "engineering";
+      $("title").value = p.title || "";
+      $("description").value = p.description || "";
+      $("role").value = p.role || "";
+      $("skills").value = (p.skills || []).join(", ");
+      $("award").value = (p.award || []).join(", ");
+      $("image").value = p.image || "";
+      $("imageAlt").value = p.imageAlt || "";
+      $("embedUrl").value = p.embedUrl || "";
+      $("links").value = (p.links || []).map((l) => `${l.label} | ${l.url}`).join("\n");
+    }
+
+    function moveProject(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= projects.length) return;
+      [projects[idx], projects[target]] = [projects[target], projects[idx]];
+      render();
+    }
+
+    function render() {
+      $("count").textContent = String(projects.length);
+      $("json-preview").textContent = JSON.stringify(projects, null, 2);
+      const list = $("project-list");
+      list.innerHTML = "";
+
+      projects.forEach((p, idx) => {
+        const row = document.createElement("div");
+        row.className = "item";
+        row.innerHTML = `
+          <div>
+            <strong>${p.title || "(Untitled)"}</strong>
+            <div class="item-meta">${p.category} · ${(p.links || []).length} link(s)</div>
+          </div>
+          <div class="item-actions">
+            <button type="button" data-act="up" data-i="${idx}">↑</button>
+            <button type="button" data-act="down" data-i="${idx}">↓</button>
+            <button type="button" data-act="edit" data-i="${idx}">Edit</button>
+            <button type="button" data-act="del" data-i="${idx}">Delete</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    $("project-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-act]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.i);
+      const act = btn.dataset.act;
+      if (act === "edit") fillForm(projects[idx], idx);
+      if (act === "del") {
+        projects.splice(idx, 1);
+        fillForm({}, -1);
+        render();
+      }
+      if (act === "up") moveProject(idx, -1);
+      if (act === "down") moveProject(idx, 1);
+    });
+
+    $("editor-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const idx = Number($("edit-index").value);
+      const entry = readForm();
+      if (idx >= 0 && idx < projects.length) projects[idx] = entry;
+      else projects.push(entry);
+      render();
+      setStatus(`Saved "${entry.title}".`);
+    });
+
+    $("new-btn").addEventListener("click", () => fillForm({}, -1));
+
+    $("copy-entry-btn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(JSON.stringify(readForm(), null, 2));
+      setStatus("Copied current project entry JSON.");
+    });
+
+    $("download-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(projects, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "projects.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus("Downloaded projects.json.");
+    });
+
+    $("file-input").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      projects = JSON.parse(await file.text());
+      fillForm({}, -1);
+      render();
+      setStatus(`Imported ${file.name}.`);
+    });
+
+    $("load-fetch").addEventListener("click", async () => {
+      try {
+        const res = await fetch("./projects.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        projects = await res.json();
+        fillForm({}, -1);
+        render();
+        setStatus("Loaded ./projects.json.");
+      } catch (err) {
+        setStatus(`Could not fetch ./projects.json (${err.message}). Use Import JSON File if opening via file://.`);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

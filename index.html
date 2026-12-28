@@ -148,23 +148,20 @@
 
     .hero-bg-photo {
       position: absolute;
-      inset: 0 0 0 auto;
-      width: 58%;
+      top: 0;
+      right: 24px;              /* gives a little breathing room off the rounded edge */
       height: 100%;
-      object-fit: cover;
-      object-position: 50% 22%;
-      opacity: 0.85;
-      filter: saturate(0.92) contrast(1.04);
+      width: auto;              /* keeps the original portrait aspect ratio */
+      max-width: 55%;
+      object-fit: contain;
+      object-position: right bottom;
+      opacity: 0.99;
+      filter: saturate(1.1) contrast(1.06) brightness(1.04);
       pointer-events: none;
       z-index: 0;
-      -webkit-mask-image:
-        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 38%, #000 72%),
-        linear-gradient(to top, transparent 0%, #000 18%, #000 88%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.75) 38%, #000 72%),
-        linear-gradient(to top, transparent 0%, #000 18%, #000 88%, transparent 100%);
-      mask-composite: intersect;
+      /* Soft feather only on the left edge so it melts into the dark card */
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 22%);
     }
 
     .hero-scrim {
@@ -174,9 +171,10 @@
       z-index: 0;
       background: linear-gradient(
         90deg,
-        rgba(11, 16, 27, 0.94) 0%,
-        rgba(11, 16, 27, 0.76) 46%,
-        rgba(11, 16, 27, 0.25) 100%
+        rgba(11, 16, 27, 0.98) 0%,
+        rgba(11, 16, 27, 0.85) 42%,
+        rgba(11, 16, 27, 0.15) 68%,
+        rgba(11, 16, 27, 0) 100%
       );
     }
 

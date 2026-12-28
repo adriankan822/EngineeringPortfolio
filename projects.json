@@ -1,0 +1,21 @@
+[
+  {
+    "category": "engineering",
+    "title": "Robotic Arm & Directional Indicator",
+    "description": "This Arduino Robotic Arm improves on the original design by adding a segmented digital display as a directional indicator, supporting recorded move playback and clear operator feedback.",
+    "role": "Builder & Programmer",
+    "skills": ["Arduino", "Hardware Prototyping", "Circuiting"],
+    "image": "./BSEproject.png",
+    "imageAlt": "Robotic Arm & Directional Indicator",
+    "links": [
+      {
+        "label": "Project Summary Page",
+        "url": "https://docs.google.com/presentation/d/e/2PACX-1vQvfeW_c663hCM5n5Xrhi5lciqgewLt9cGm_YbCknblFAVR_RwUtNoqNYBgF1AwObEIRmeLzRWzFTTs/pub?start=false"
+      },
+      {
+        "label": "GitHub Repository",
+        "url": "https://adriankan822.github.io/S2026_BSE_RoboticArm/"
+      }
+    ]
+  }
+]

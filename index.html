@@ -149,9 +149,9 @@
     .hero-bg-photo {
       position: absolute;
       top: 0;
-      right: 24px;              /* gives a little breathing room off the rounded edge */
+      right: 24px;
       height: 100%;
-      width: auto;              /* keeps the original portrait aspect ratio */
+      width: auto;
       max-width: 55%;
       object-fit: contain;
       object-position: right bottom;
@@ -159,7 +159,6 @@
       filter: saturate(1.1) contrast(1.06) brightness(1.04);
       pointer-events: none;
       z-index: 0;
-      /* Soft feather only on the left edge so it melts into the dark card */
       -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%);
       mask-image: linear-gradient(to right, transparent 0%, #000 22%);
     }
@@ -201,7 +200,11 @@
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.12em;
-      color: rgba(203, 213, 225, 0.7);
+      color: rgba(203, 213, 225, 0.85);
+      background-color: rgba(11, 16, 27, 0.65);
+      backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 999px;
       user-select: none;
     }
 
@@ -286,7 +289,7 @@
 
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
 
-    /* Balanced 3x2 grid for the 6 Visual Art slots */
+    /* Balanced 3x2 grid for Visual Art slots */
     #art .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     @media (max-width: 960px) { #art .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 720px) { #art .cards-grid { grid-template-columns: 1fr; } }
@@ -384,7 +387,9 @@
       .hero-card, .contact-card { padding: 40px 26px; }
       .hero-bg-photo {
         width: 100%;
-        opacity: 0.24;
+        max-width: 100%;
+        right: 0;
+        opacity: 0.28;
         object-position: 50% 18%;
         -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
         mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
@@ -536,7 +541,7 @@
             </p>
 
             <div class="contact-actions">
-              <a href="mailto:adriankan822@gmail.com" class="magnetic-btn magnetic-btn--primary">
+              <a id="email-link" href="mailto:adriankan822@gmail.com" class="magnetic-btn magnetic-btn--primary">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
@@ -610,14 +615,14 @@
         ]
       },
 
-      // ---  Art Projects ---
+      // --- Visual Art Projects (6 Slots) ---
       {
         category: "art",
         title: "Light Through the Scene",
-        description: "Description",
+        description: "Study exploring light, shadow, and tonal balance across a studio composition.",
         skills: ["Photography", "Composition", "Graphite"],
         image: "./SdowPic.png",
-        imageAlt: "[Art collage of shading project]",
+        imageAlt: "Art collage of shading project",
         links: [
           { label: "Collage Presentation", url: "https://canva.link/byvbzzrs315vykh" }
         ]
@@ -631,9 +636,7 @@
         award: [],
         image: "",
         imageAlt: "[Describe artwork 2 for screen readers]",
-        links: [
-          { label: "Full Sheet (PDF)", url: "./docs/ART_PROJECT_2.pdf" }
-        ]
+        links: []
       },
       {
         category: "art",
@@ -644,9 +647,7 @@
         award: [],
         image: "",
         imageAlt: "[Describe artwork 3 for screen readers]",
-        links: [
-          { label: "Portfolio Page", url: "./docs/ART_PROJECT_3.pdf" }
-        ]
+        links: []
       },
       {
         category: "art",
@@ -657,9 +658,7 @@
         award: [],
         image: "",
         imageAlt: "[Describe artwork 4 for screen readers]",
-        links: [
-          { label: "Process Notes", url: "./docs/ART_PROJECT_4.pdf" }
-        ]
+        links: []
       },
       {
         category: "art",
@@ -670,9 +669,7 @@
         award: [],
         image: "",
         imageAlt: "[Describe artwork 5 for screen readers]",
-        links: [
-          { label: "View Piece", url: "./docs/ART_PROJECT_5.pdf" }
-        ]
+        links: []
       },
       {
         category: "art",
@@ -683,22 +680,18 @@
         award: [],
         image: "",
         imageAlt: "[Describe artwork 6 for screen readers]",
-        links: [
-          { label: "Contact Sheet", url: "./docs/ART_PROJECT_6.pdf" }
-        ]
+        links: []
       },
 
       // --- Research Projects ---
       {
         category: "research",
-        title: "Evaluating Low-Cost Mist Visualization for Convective Cooling: On-going Project",
+        title: "Evaluating Low-Cost Mist Visualization for Convective Cooling (Ongoing)",
         description: "Experimental study evaluating low-cost wind tunnel mist visualization as a predictor of convective cooling performance across 3D-printed airflow duct geometries.",
         skills: ["Fluid Visualization", "Experimental Design", "Data Analysis"],
         image: "",
         imageAlt: "Mist visualization research setup",
-        links: [
-          { label: "Research Paper (PDF)", url: "./docs/MIST_VISUALIZATION_RESEARCH.pdf" }
-        ]
+        links: []
       },
       {
         category: "research",
@@ -711,7 +704,6 @@
         imageAlt: "Electric aviation research paper preview",
         links: [
           { label: "Manuscript", url: "https://docs.google.com/document/d/e/2PACX-1vQ55ta_pBzzFIGJoSEjPPE-rg1fmX4WLyaG489qQmmBDl1wEqxcSGvjfDT-C9UzcikUkl8yxuQ7Nj6f/pub" }
-          { label: "Published Journal", url: "" }
         ]
       }
     ];
@@ -724,6 +716,11 @@
     document.getElementById("hero-subtitle").textContent = PROFILE.subtitle;
     document.getElementById("hero-name").textContent = PROFILE.heroTitle;
     document.getElementById("hero-bio").textContent = PROFILE.bio;
+
+    const emailLink = document.getElementById("email-link");
+    if (emailLink && PROFILE.email) {
+      emailLink.href = `mailto:${PROFILE.email}`;
+    }
 
     function createProjectCard(project) {
       const card = document.createElement("article");
@@ -797,10 +794,11 @@
         body.appendChild(ul);
       }
 
-      if (Array.isArray(project.links) && project.links.length > 0) {
+      const validLinks = (project.links || []).filter((link) => link && link.url);
+      if (validLinks.length > 0) {
         const linksWrap = document.createElement("div");
         linksWrap.className = "card-links";
-        project.links.forEach((link) => {
+        validLinks.forEach((link) => {
           const a = document.createElement("a");
           a.className = "ext-link";
           a.href = link.url;
